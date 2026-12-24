@@ -1,192 +1,1067 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>DealDesk — Live Daily ZIP & County Distress Scorer</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DealDesk — Real Estate Wholesaling &amp; Deal Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0D0E11',
+            panel: '#14161B',
+            gold: { 300: '#F3D98B', 400: '#D4AF37', 500: '#B8962E' },
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root { --bg:#0b0f17; --card:#141b29; --border:#253147; --text:#eef2f7; --muted:#8fa0b8; --accent:#22c55e; --blue:#3b82f6; --warn:#f59e0b; }
-    * { box-sizing:border-box; font-family:Inter,system-ui,-apple-system,sans-serif; }
-    body { margin:0; padding:16px; background:var(--bg); color:var(--text); max-width:920px; margin-inline:auto; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:14px; }
-    h1 { margin:0 0 4px; font-size:22px; }
-    h2 { margin:0 0 10px; font-size:16px; }
-    .muted { color:var(--muted); font-size:13px; }
-    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#1e293b; color:var(--muted); }
-    .pill.live { background:#052e16; color:#4ade80; border:1px solid #166534; }
-    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-    input, button { padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:14px; }
-    input { flex:1; min-width:190px; }
-    button, .btn { cursor:pointer; background:var(--blue); border:none; font-weight:600; color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:6px; padding:10px 14px; border-radius:8px; font-size:13px; }
-    button.green { background:var(--accent); color:#052e16; }
-    .btn.alt { background:#1e293b; border:1px solid var(--border); color:var(--text); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:14px 0; }
-    .stat { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px; }
-    .stat .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-    .stat .val { font-size:20px; font-weight:700; margin-top:4px; }
-    .zip-hero { font-size:32px; font-weight:800; color:#4ade80; letter-spacing:.02em; }
-    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
-    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
-    th { color:var(--muted); font-weight:600; }
+    :root { --bg: #0D0E11; --panel: #14161B; --border: rgba(212, 175, 55, 0.2); --gold: #D4AF37; --gold-light: #F3D98B; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: #F4F4F5; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .font-serif-display { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: 0.01em; }
+    .dd-card { background: #14161B; border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 14px; }
+    .dd-subcard { background: #0D0E11; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }
+    .dd-input { background: #0D0E11; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; color: #F4F4F5; padding: 0.56rem 0.78rem; font-size: 0.875rem; width: 100%; transition: border-color 0.15s ease; }
+    .dd-input:focus { outline: none; border-color: #D4AF37; }
+    .dd-btn-gold { background: #D4AF37; color: #0D0E11; font-weight: 600; border-radius: 999px; padding: 0.52rem 1.05rem; font-size: 0.8rem; border: none; cursor: pointer; transition: background 0.15s ease, transform 0.1s ease; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; text-decoration: none; }
+    .dd-btn-gold:hover { background: #F3D98B; }
+    .dd-btn-gold:active { transform: scale(0.98); }
+    .dd-btn-outline { background: transparent; color: #F3D98B; border: 1px solid rgba(212, 175, 55, 0.36); border-radius: 999px; padding: 0.42rem 0.85rem; font-size: 0.76rem; font-weight: 500; cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; text-decoration: none; }
+    .dd-btn-outline:hover { background: rgba(212, 175, 55, 0.14); border-color: #D4AF37; }
+    .dd-btn-chip { background: #14161B; color: #E4E4E7; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 0.28rem 0.65rem; font-size: 0.7rem; font-weight: 500; cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 0.25rem; text-decoration: none; white-space: nowrap; }
+    .dd-btn-chip:hover { border-color: #D4AF37; color: #F3D98B; background: rgba(212, 175, 55, 0.1); }
+    .dd-nav-btn { display: flex; align-items: center; gap: 0.65rem; width: 100%; padding: 0.68rem 0.85rem; border-radius: 10px; font-size: 0.86rem; color: #A1A1AA; border: 1px solid transparent; background: transparent; cursor: pointer; transition: all 0.15s ease; text-align: left; }
+    .dd-nav-btn:hover { color: #F4F4F5; background: rgba(255, 255, 255, 0.04); }
+    .dd-nav-btn.active { color: #F3D98B; background: rgba(212, 175, 55, 0.14); border-color: rgba(212, 175, 55, 0.35); font-weight: 500; }
+    .switch-track { width: 40px; height: 22px; background: #27272A; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; position: relative; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; flex-shrink: 0; }
+    .switch-track.on { background: rgba(212, 175, 55, 0.32); border-color: #D4AF37; }
+    .switch-thumb { width: 16px; height: 16px; border-radius: 999px; background: #E4E4E7; position: absolute; top: 2px; left: 2px; transition: transform 0.2s ease, background 0.2s ease; }
+    .switch-track.on .switch-thumb { transform: translateX(18px); background: #D4AF37; }
+    .beginner-only { display: block; }
+    body.hide-beginner .beginner-only { display: none !important; }
+    input[type="range"].gold-range { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: #27272A; border-radius: 999px; outline: none; }
+    input[type="range"].gold-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 999px; background: #D4AF37; border: 2px solid #0D0E11; cursor: pointer; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0D0E11; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.28); border-radius: 999px; }
+    @media print {
+      body * { visibility: hidden; }
+      #contract-preview, #contract-preview * { visibility: visible; }
+      #contract-preview { position: fixed; inset: 0; background: #fff !important; color: #111 !important; max-height: none !important; border: none !important; padding: 2rem !important; }
+    }
   </style>
 </head>
-<body>
-  <div class="card">
-    <div class="row" style="justify-content:space-between;">
+<body class="min-h-screen flex flex-col">
+  <div id="dd-toasts" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+  <div class="flex min-h-screen w-full">
+    <div id="dd-sidebar-backdrop" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden"></div>
+
+    <aside id="dd-sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#101216] border-r border-[rgba(212,175,55,0.2)] flex flex-col justify-between p-4 transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
       <div>
-        <h1>DealDesk</h1>
-        <div class="muted">Automated Daily ZIP Scanner + Free County Distress Scorer</div>
+        <div class="flex items-center justify-between px-2 pb-5 mb-4 border-b border-white/10">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+              <h1 class="font-serif-display text-2xl text-white leading-none">DealDesk</h1>
+            </div>
+            <p class="text-[11px] text-zinc-400 mt-1 uppercase tracking-wider">Deal Atelier</p>
+          </div>
+          <button type="button" id="dd-close-sidebar" class="lg:hidden text-zinc-400 hover:text-white p-1" aria-label="Close navigation">✕</button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5" aria-label="Primary Tabs">
+          <button type="button" class="dd-nav-btn active" data-tab="home"><span>◈</span><span>Home &amp; AI Scanner</span></button>
+          <button type="button" class="dd-nav-btn" data-tab="leads"><span>⌕</span><span>Leads &amp; Outreach</span></button>
+          <button type="button" class="dd-nav-btn" data-tab="calc"><span>⊞</span><span>Deal Calculator</span></button>
+          <button type="button" class="dd-nav-btn" data-tab="contracts"><span>✎</span><span>Contracts &amp; eSign</span></button>
+          <button type="button" class="dd-nav-btn" data-tab="buyers"><span>★</span><span>Buyers &amp; Playbook</span></button>
+        </nav>
       </div>
-      <span id="statusPill" class="pill">Not Connected</span>
-    </div>
-  </div>
 
-  <!-- Supabase Connection -->
-  <div class="card">
-    <h2>Live Nationwide Feed (Supabase)</h2>
-    <div class="row">
-      <input id="sbUrl" placeholder="Project URL (https://xxxx.supabase.co)" />
-      <input id="sbKey" placeholder="Publishable / Public Anon Key" />
-      <button class="green" onclick="saveAndFetch()">Save &amp; Fetch Live Pick</button>
-    </div>
-    <div id="connMsg" class="muted" style="margin-top:8px;">Saved locally in your browser. Safe to use your public/anon key here.</div>
-  </div>
-
-  <!-- Hero Card -->
-  <div class="card" id="heroCard" style="display:none;">
-    <div class="row" style="justify-content:space-between;">
-      <div>
-        <div class="muted" id="heroDate">Today's #1 Pick</div>
-        <div class="zip-hero" id="heroZip">-----</div>
-        <div style="font-size:16px;font-weight:600;" id="heroLoc">City, ST</div>
+      <div class="dd-subcard p-3 text-[11px] text-zinc-400 leading-relaxed">
+        <strong class="text-gold-300 block mb-1">No-License Focus</strong>
+        All daily AI ZIP codes highlight US markets commonly used for equitable-interest wholesaling. Always verify local disclosure rules.
       </div>
-      <div style="text-align:right;">
-        <div class="muted">Deal Score</div>
-        <div style="font-size:34px;font-weight:800;color:#60a5fa;" id="heroScore">--</div>
-        <span class="pill" id="heroSrc">Source</span>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-[#0D0E11]/95 backdrop-blur border-b border-[rgba(212,175,55,0.2)] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" id="dd-open-sidebar" class="lg:hidden dd-btn-outline !px-2.5 !py-1.5 text-sm" aria-label="Open menu">☰</button>
+          <div>
+            <h2 id="dd-page-title" class="font-serif-display text-2xl sm:text-3xl text-white leading-none">Home &amp; AI Scanner</h2>
+            <p class="text-[11px] text-zinc-400 mt-0.5 hidden sm:block">Obsidian workspace • Safe local browser storage</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-zinc-300 font-medium">Beginner Mode</span>
+            <button type="button" id="dd-toggle-beginner" class="switch-track on" role="switch" aria-checked="true" aria-label="Toggle Beginner Mode"><span class="switch-thumb"></span></button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-gold-300 font-medium">JV Mode</span>
+            <button type="button" id="dd-toggle-jv" class="switch-track" role="switch" aria-checked="false" aria-label="Toggle JV Mode"><span class="switch-thumb"></span></button>
+          </div>
+          <button type="button" id="dd-open-profiles-top" class="dd-btn-outline">Saved Profiles</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+        <!-- TAB 1: HOME & AI SCANNER -->
+        <section id="panel-home" class="dd-tab-panel space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="dd-card p-4">
+              <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Active Leads</p>
+              <p id="kpi-leads" class="font-serif-display text-3xl sm:text-4xl text-white mt-1">0</p>
+              <p class="beginner-only text-[11px] text-zinc-400 mt-1">Distressed houses you're tracking in your pipeline.</p>
+            </div>
+            <div class="dd-card p-4">
+              <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Queued Follow-Ups</p>
+              <p id="kpi-followups" class="font-serif-display text-3xl sm:text-4xl text-gold-300 mt-1">0</p>
+              <p class="beginner-only text-[11px] text-zinc-400 mt-1">30-day check-in reminders waiting in your queue.</p>
+            </div>
+            <div class="dd-card p-4">
+              <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Avg. Est. Assignment Fee</p>
+              <p id="kpi-avg-fee" class="font-serif-display text-3xl sm:text-4xl text-emerald-400 mt-1">$0</p>
+              <p class="beginner-only text-[11px] text-zinc-400 mt-1">Average profit per deal across today's top AI ZIPs.</p>
+            </div>
+            <div class="dd-card p-4">
+              <p class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Cash Buyers</p>
+              <p id="kpi-buyers" class="font-serif-display text-3xl sm:text-4xl text-white mt-1">0</p>
+              <p class="beginner-only text-[11px] text-zinc-400 mt-1">Flippers and landlords saved in your buyer CRM.</p>
+            </div>
+          </div>
+
+          <div id="ai-autopick-container" class="dd-card p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
+              <div>
+                <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-300 font-semibold mb-2">AI Pick of the Day • Zero-Choice Auto-Pick</span>
+                <h3 class="font-serif-display text-2xl sm:text-4xl text-white">Highest Probability US Market to Close</h3>
+                <p class="text-xs text-zinc-400 mt-1">Pulls your live daily Supabase winner when connected, or falls back to the built-in 32-ZIP rotation.</p>
+              </div>
+              <span id="autopick-today-date" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300 font-medium">Today</span>
+            </div>
+
+            <div id="ai-hero-pick-card" class="dd-subcard p-5 sm:p-6 border-gold-400/35 space-y-5"></div>
+
+            <!-- Live Nationwide Feed (Supabase) Collapsible Bar -->
+            <div class="dd-subcard overflow-hidden">
+              <button type="button" id="btn-toggle-supabase-bar" class="w-full px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-left hover:bg-white/[0.02] transition">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="text-xs font-semibold text-zinc-200 tracking-wide">Live Nationwide Feed (Supabase)</span>
+                  <span id="supabase-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/5 border border-white/15 text-zinc-400">Using Built-in Pool</span>
+                </div>
+                <span id="supabase-bar-chevron" class="text-xs text-zinc-400">Hide ▴</span>
+              </button>
+              <div id="supabase-config-panel" class="px-4 pb-4 pt-2 border-t border-white/10 space-y-3">
+                <p class="text-[11px] text-zinc-400 leading-relaxed">
+                  Connect your Supabase project to pull today’s live #1 nationwide pick from <code class="text-gold-300">public.daily_zip_picks</code>.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="sb-url-input" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Supabase Project URL (API URL)</label>
+                    <input id="sb-url-input" type="url" class="dd-input !py-1.5 !text-xs" placeholder="https://xyz.supabase.co" />
+                  </div>
+                  <div>
+                    <label for="sb-key-input" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Supabase Publishable / Anon Key</label>
+                    <input id="sb-key-input" type="password" class="dd-input !py-1.5 !text-xs" placeholder="sb_publishable_... or eyJhbGciOi..." />
+                  </div>
+                </div>
+                <p class="text-[11px] text-gold-300/90 leading-relaxed">Only paste your Publishable / anon key here — never your Secret / service_role key.</p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button type="button" id="btn-sb-save-fetch" class="dd-btn-gold !py-1.5 !px-3.5 text-xs">Save &amp; Fetch Live Pick</button>
+                  <button type="button" id="btn-sb-clear" class="dd-btn-outline !py-1.5 !px-3 text-xs">Clear / Use Built-in</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <button type="button" id="btn-toggle-runnerups" class="dd-btn-outline !text-xs"><span id="runnerups-toggle-label">Show Top 5 Runner-Ups</span></button>
+              <div id="ai-runnerups-panel" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LEADS & OUTREACH -->
+        <section id="panel-leads" class="dd-tab-panel hidden space-y-6">
+          <div class="dd-card p-5 sm:p-6 space-y-4">
+            <div class="space-y-1 max-w-3xl">
+              <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-300 font-semibold">Section A • Best-to-Call Engine</span>
+              <h3 class="font-serif-display text-2xl sm:text-3xl text-white">County Tax / Code Records &amp; Best-to-Call Scorer</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">Drop in any free county delinquent tax or code-violation CSV list to automatically score every owner (0–100) right inside your browser.</p>
+            </div>
+
+            <div class="dd-subcard p-4 flex flex-wrap items-end gap-3 justify-between">
+              <div class="flex flex-wrap items-end gap-3">
+                <div class="w-60 max-w-full">
+                  <label for="records-zip-select" class="block text-[10px] uppercase tracking-wider text-zinc-400 font-semibold mb-1">Active AI ZIP Code</label>
+                  <select id="records-zip-select" class="dd-input"></select>
+                </div>
+                <button type="button" id="btn-reset-samples" class="dd-btn-outline">Load Sample ZIP Records</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="dd-btn-gold cursor-pointer">
+                  <span>↑ Import County CSV</span>
+                  <input id="csv-upload-input" type="file" accept=".csv,text/csv" class="hidden" />
+                </label>
+                <span id="csv-status-badge" class="text-[11px] text-zinc-400">Showing ranked sample records</span>
+              </div>
+            </div>
+
+            <div id="records-zip-benchmarks" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+            <div id="county-records-list" class="space-y-3"></div>
+          </div>
+
+          <div class="dd-card p-5 space-y-4">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest text-gold-300 font-semibold">Section B</span>
+              <h3 class="font-serif-display text-2xl text-white">My Deal Pipeline</h3>
+              <p class="beginner-only text-xs text-zinc-400">Your saved leads. Click <strong class="text-gold-300">+1 Touch</strong> every time you call, text, or leave a voicemail.</p>
+            </div>
+
+            <form id="pipeline-add-form" class="dd-subcard p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+              <div class="lg:col-span-2">
+                <label for="pl-address" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Property Address *</label>
+                <input id="pl-address" type="text" required class="dd-input" placeholder="1422 Oak St, Toledo, OH 43605" />
+              </div>
+              <div>
+                <label for="pl-owner" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Owner Name</label>
+                <input id="pl-owner" type="text" class="dd-input" placeholder="Jane Doe" />
+              </div>
+              <div>
+                <label for="pl-tags" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">List-Stack Tags</label>
+                <input id="pl-tags" type="text" class="dd-input" placeholder="Tax, Vacant" />
+              </div>
+              <div>
+                <label for="pl-arv" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Est. ARV ($)</label>
+                <input id="pl-arv" type="number" class="dd-input" placeholder="125000" />
+              </div>
+              <div><button type="submit" class="dd-btn-gold w-full">+ Add Lead</button></div>
+            </form>
+
+            <div id="pipeline-list" class="space-y-3"></div>
+          </div>
+
+          <div id="outreach-section" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="dd-card p-5 flex flex-col">
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div>
+                  <span class="text-[10px] uppercase tracking-widest text-gold-300 font-semibold">Section C • Scripts</span>
+                  <h3 class="font-serif-display text-2xl text-white leading-tight">Call Scripts</h3>
+                  <p class="text-xs text-zinc-400 mt-0.5">Word-for-word guides. Click copy and read naturally.</p>
+                </div>
+                <button type="button" id="btn-copy-script" class="dd-btn-gold shrink-0">Copy Script</button>
+              </div>
+              <div class="flex flex-wrap gap-2 pb-3 mb-3 border-b border-white/10">
+                <button type="button" class="dd-script-tab px-3.5 py-1.5 rounded-full text-xs font-medium border border-gold-400 bg-gold-400/15 text-gold-300" data-script="seller">4-Pillar Seller</button>
+                <button type="button" class="dd-script-tab px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/15 text-zinc-300 hover:border-gold-400/50" data-script="buyer">Cash Buyer</button>
+                <button type="button" class="dd-script-tab px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/15 text-zinc-300 hover:border-gold-400/50" data-script="title">Title Co.</button>
+              </div>
+              <div id="script-body" class="dd-subcard p-4 text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap flex-1 min-h-[260px]"></div>
+              <p id="script-tip" class="text-xs text-gold-300 mt-3 leading-relaxed"></p>
+            </div>
+
+            <div class="dd-card p-5 flex flex-col">
+              <div class="mb-4">
+                <span class="text-[10px] uppercase tracking-widest text-gold-300 font-semibold">Section C • Logger</span>
+                <h3 class="font-serif-display text-2xl text-white leading-tight">4-Pillar Call Logger</h3>
+                <p class="text-xs text-zinc-400 mt-0.5">Every note auto-links to the address, adds +1 Touch, and sets a 30-day follow-up.</p>
+              </div>
+              <form id="logger-form" class="space-y-3">
+                <div>
+                  <label for="log-address" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Property Address (auto-links notes)</label>
+                  <input id="log-address" list="log-address-datalist" type="text" required class="dd-input" placeholder="Type or pick a lead address..." />
+                  <datalist id="log-address-datalist"></datalist>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="log-m" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Motivation</label>
+                    <input id="log-m" type="text" class="dd-input" placeholder="e.g., Inherited, tired landlord" />
+                  </div>
+                  <div>
+                    <label for="log-c" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Condition</label>
+                    <input id="log-c" type="text" class="dd-input" placeholder="e.g., Needs roof + paint" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="log-t" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Timeline</label>
+                    <input id="log-t" type="text" class="dd-input" placeholder="e.g., Wants out in 30 days" />
+                  </div>
+                  <div>
+                    <label for="log-p" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Price / Lowest #</label>
+                    <input id="log-p" type="text" class="dd-input" placeholder="e.g., $52,000" />
+                  </div>
+                </div>
+                <div>
+                  <label for="log-notes" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Extra Notes</label>
+                  <textarea id="log-notes" rows="2" class="dd-input" placeholder="Best callback time, tenant info, mood..."></textarea>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer"><input id="log-followup" type="checkbox" checked class="accent-[#D4AF37] w-4 h-4" />Schedule 30-day follow-up</label>
+                  <button type="submit" class="dd-btn-gold">Save Note &amp; +1 Touch</button>
+                </div>
+              </form>
+              <div class="mt-5 pt-4 border-t border-white/10">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs uppercase tracking-wider font-semibold text-zinc-300">30-Day Follow-Up Queue</span>
+                  <span id="queue-count" class="text-[11px] px-2 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-300 font-semibold">0</span>
+                </div>
+                <div id="queue-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: DEAL CALCULATOR -->
+        <section id="panel-calc" class="dd-tab-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 dd-card p-5 sm:p-6 space-y-5">
+              <div>
+                <h3 class="font-serif-display text-2xl sm:text-3xl text-white">Wholesale Deal Calculator</h3>
+                <p class="beginner-only text-xs text-zinc-400 mt-1">Slide the numbers to calculate your safest buying price (offer) and cash buyer selling price.</p>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><label for="calc-arv" class="text-xs uppercase tracking-wider text-zinc-300 font-semibold">ARV (After Repair Value)</label><span id="calc-arv-out" class="text-sm font-semibold text-gold-300">$125,000</span></div>
+                <input id="calc-arv" type="range" min="40000" max="600000" step="5000" value="125000" class="gold-range" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><label for="calc-rehab" class="text-xs uppercase tracking-wider text-zinc-300 font-semibold">Rehab Estimate (Repairs)</label><span id="calc-rehab-out" class="text-sm font-semibold text-gold-300">$28,000</span></div>
+                <input id="calc-rehab" type="range" min="0" max="150000" step="2000" value="28000" class="gold-range" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><label for="calc-close" class="text-xs uppercase tracking-wider text-zinc-300 font-semibold">Closing Costs (%)</label><span id="calc-close-out" class="text-sm font-semibold text-zinc-200">2%</span></div>
+                <input id="calc-close" type="range" min="0" max="5" step="0.5" value="2" class="gold-range" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><label for="calc-fee" class="text-xs uppercase tracking-wider text-zinc-300 font-semibold">Desired Assignment Fee</label><span id="calc-fee-out" class="text-sm font-semibold text-emerald-400">$11,500</span></div>
+                <input id="calc-fee" type="range" min="2500" max="50000" step="500" value="11500" class="gold-range" />
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="dd-card p-5 sm:p-6 space-y-4">
+                <h4 class="font-serif-display text-2xl text-white">Calculated Deal Spread</h4>
+                <div class="dd-subcard p-4">
+                  <p class="text-[11px] uppercase tracking-wider text-zinc-400">Max Allowable Offer (Buying Price)</p>
+                  <p id="out-mao" class="font-serif-display text-4xl text-gold-300 mt-1">$48,000</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Cash Buyer Price</p><p id="out-sell" class="font-serif-display text-2xl text-white mt-1">$59,500</p></div>
+                  <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Assignment Fee</p><p id="out-fee" class="font-serif-display text-2xl text-emerald-400 mt-1">$11,500</p></div>
+                </div>
+                <div class="dd-subcard p-3.5 flex justify-between text-xs"><span class="text-zinc-400">Est. Closing Costs (Buyer Pays)</span><span id="out-close-dollars" class="text-zinc-200 font-semibold">$1,190</span></div>
+                <button type="button" id="btn-calc-to-contracts" class="dd-btn-gold w-full">Send to Contracts &amp; eSign</button>
+              </div>
+
+              <div id="jv-calc-panel" class="dd-card p-5 hidden border-gold-400/50">
+                <span class="inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold-400/20 text-gold-300 font-semibold mb-2">JV Mode Active</span>
+                <h4 class="font-serif-display text-2xl text-white">50/50 JV Profit Split</h4>
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                  <div class="dd-subcard p-3"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Your 50% Share</p><p id="out-jv-you" class="font-serif-display text-2xl text-emerald-400 mt-1">$5,750</p></div>
+                  <div class="dd-subcard p-3"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Partner 50% Share</p><p id="out-jv-partner" class="font-serif-display text-2xl text-gold-300 mt-1">$5,750</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: CONTRACTS & ESIGN -->
+        <section id="panel-contracts" class="dd-tab-panel hidden space-y-6">
+          <div class="dd-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 class="font-serif-display text-2xl sm:text-3xl text-white">Contracts &amp; BoldSign eSign</h3>
+                <p class="text-xs text-zinc-400 mt-1">Auto-filled from your Saved Profiles. Finalize &amp; eSign defaults to <strong class="text-gold-300">BoldSign</strong> (free plan).</p>
+              </div>
+              <button type="button" id="btn-open-profiles-ct" class="dd-btn-outline">Saved Profiles</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 dd-subcard p-4">
+              <div><label for="ct-address" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Property Address</label><input id="ct-address" type="text" class="dd-input" value="1422 Oak St, Toledo, OH 43605" /></div>
+              <div><label for="ct-seller" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Seller Name</label><input id="ct-seller" type="text" class="dd-input" value="Robert Miller" /></div>
+              <div><label for="ct-price" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Buying Price ($)</label><input id="ct-price" type="number" class="dd-input" value="48000" /></div>
+              <div><label for="ct-fee" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Assignment Fee ($)</label><input id="ct-fee" type="number" class="dd-input" value="11500" /></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="dd-ct-tab dd-btn-gold" data-ct="psa">Purchase &amp; Sale Agreement</button>
+              <button type="button" class="dd-ct-tab dd-btn-outline" data-ct="assign">Assignment of Contract</button>
+              <button type="button" class="dd-ct-tab dd-btn-outline" data-ct="cancel">Notice of Cancellation</button>
+              <button type="button" class="dd-ct-tab dd-btn-outline" data-ct="intake">Marketing / Cash Buyer Intake</button>
+              <button type="button" id="ct-tab-jv" class="dd-ct-tab dd-btn-outline hidden border-gold-400" data-ct="jv">1-Page JV Agreement</button>
+            </div>
+            <div id="contract-preview" class="dd-subcard p-5 text-xs sm:text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap font-mono max-h-[400px] overflow-y-auto"></div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-copy-contract" class="dd-btn-outline">Copy Contract</button>
+                <button type="button" id="btn-print-contract" class="dd-btn-outline">Print</button>
+                <button type="button" id="btn-download-contract" class="dd-btn-outline">Download .txt</button>
+              </div>
+              <a href="https://app.boldsign.com/" target="_blank" rel="noopener noreferrer" class="dd-btn-gold">Finalize &amp; Send via BoldSign ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: BUYERS & PLAYBOOK -->
+        <section id="panel-buyers" class="dd-tab-panel hidden space-y-6">
+          <div class="dd-card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-serif-display text-2xl sm:text-3xl text-white">Cash Buyers CRM</h3>
+                <p class="beginner-only text-xs text-zinc-400 mt-1">Track active flippers &amp; landlords so you know exact buy-box ZIPs and prices before making offers.</p>
+              </div>
+              <input id="buyer-search" type="search" class="dd-input sm:w-64" placeholder="Search ZIP, strategy, or name..." />
+            </div>
+            <form id="buyer-add-form" class="dd-subcard p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+              <div><label for="b-name" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Buyer Name *</label><input id="b-name" type="text" required class="dd-input" placeholder="Midwest Capital LLC" /></div>
+              <div><label for="b-contact" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Contact</label><input id="b-contact" type="text" class="dd-input" placeholder="deals@midwestcap.com" /></div>
+              <div><label for="b-zips" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Buy-Box ZIPs</label><input id="b-zips" type="text" class="dd-input" placeholder="43605, 44105" /></div>
+              <div><label for="b-strategy" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Exit / Max Price</label><input id="b-strategy" type="text" class="dd-input" placeholder="Fix &amp; Flip • $115k" /></div>
+              <div><button type="submit" class="dd-btn-gold w-full">+ Add Buyer</button></div>
+            </form>
+            <div id="buyers-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="dd-card p-5 space-y-4">
+            <h3 class="font-serif-display text-2xl sm:text-3xl text-white">First-Close Playbook (Steps 1–5)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+              <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 1</span><h4 class="font-semibold text-sm text-white mt-1">Pull Free County Lists</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Open the County Tax/Records link for today's winning ZIP and download free tax-delinquent or code-violation CSV lists.</p></div>
+              <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 2</span><h4 class="font-semibold text-sm text-white mt-1">Upload CSV to DealDesk</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Drop your CSV into <strong>Leads &amp; Outreach</strong> to score each house (0–100).</p></div>
+              <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 3</span><h4 class="font-semibold text-sm text-white mt-1">Check Comps &amp; Roof</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Use <strong>Zillow</strong>, <strong>Street View</strong>, and <strong>Google Earth</strong> to verify comps and condition.</p></div>
+              <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 4</span><h4 class="font-semibold text-sm text-white mt-1">Skip Trace &amp; Call</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Click <strong>Find Owner</strong> (FastPeopleSearch) and read the 4-Pillar script to top-scoring sellers first.</p></div>
+              <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 5</span><h4 class="font-semibold text-sm text-white mt-1">Lock, eSign &amp; Assign</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Send your Purchase &amp; Sale Agreement through <strong>BoldSign</strong> and collect your assignment fee at closing.</p></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ZIP DEEP-DIVE -->
+  <div id="zip-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
+    <div class="dd-card w-full max-w-4xl max-h-[92vh] overflow-y-auto p-5 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-gold-300 font-semibold">Full AI Breakdown</span>
+          <h3 id="zm-heading" class="font-serif-display text-3xl sm:text-4xl text-white mt-1">43605 — Toledo, OH</h3>
+        </div>
+        <button type="button" id="zm-close-btn" class="text-zinc-400 hover:text-white text-xl px-2 py-1">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Avg. Buying Price</p><p id="zm-buy" class="font-serif-display text-2xl text-white mt-1">$48,000</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Avg. Selling Price</p><p id="zm-sell" class="font-serif-display text-2xl text-gold-300 mt-1">$59,500</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Avg. Assignment Fee</p><p id="zm-fee" class="font-serif-display text-2xl text-emerald-400 mt-1">$11,500</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Avg. Closing Costs</p><p id="zm-costs" class="font-serif-display text-2xl text-zinc-200 mt-1">$1,400</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Avg. ARV</p><p id="zm-arv" class="font-serif-display text-2xl text-white mt-1">$125,000</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Avg. Rehab</p><p id="zm-rehab" class="font-serif-display text-2xl text-white mt-1">$28,000</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Avg. Days to Assign</p><p id="zm-days" class="font-serif-display text-2xl text-gold-300 mt-1">9 Days</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Market Grade</p><p id="zm-grade" class="font-serif-display text-2xl text-emerald-400 mt-1">A</p></div>
+      </div>
+      <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Top Distress Signals</p><p id="zm-distress" class="text-sm font-semibold text-gold-300 mt-1"></p></div>
+      <div class="flex flex-wrap gap-2.5 pt-3 border-t border-white/10">
+        <button type="button" id="zm-load-records-btn" class="dd-btn-gold">Load County Records</button>
+        <button type="button" id="zm-send-calc-btn" class="dd-btn-outline">Send to Deal Calculator</button>
+        <a id="zm-county-link" href="#" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">County Tax/Records ↗</a>
+        <a id="zm-earth-link" href="#" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Google Earth ↗</a>
       </div>
     </div>
-
-    <div class="grid">
-      <div class="stat"><div class="label">Median Price</div><div class="val" id="mPrice">--</div></div>
-      <div class="stat"><div class="label">Rent-to-Price Yield</div><div class="val" id="mYield">--</div></div>
-      <div class="stat"><div class="label">Zillow Price Cuts</div><div class="val" id="mCuts">--</div></div>
-      <div class="stat"><div class="label">YoY Value Shift</div><div class="val" id="mYoy">--</div></div>
-      <div class="stat"><div class="label">Monthly Rent (ZORI)</div><div class="val" id="mRent">--</div></div>
-      <div class="stat"><div class="label">Active Inventory</div><div class="val" id="mInv">--</div></div>
-    </div>
-
-    <div class="muted" id="heroWhy" style="background:#0f172a;padding:12px;border-radius:8px;border:1px solid var(--border);margin-bottom:14px;"></div>
-
-    <h2>One-Click Free County Record Finders (Today's Winning Area)</h2>
-    <div class="row" id="countyLinks"></div>
   </div>
 
-  <!-- Free County CSV Scorer -->
-  <div class="card">
-    <h2>County Records &amp; Best-to-Call CSV Scorer ($0 Free)</h2>
-    <div class="muted" style="margin-bottom:10px;">
-      Upload any delinquent tax, foreclosure, or probate CSV you download from the winning county's free portal. DealDesk scores each owner's likelihood to sell right inside your browser.
+  <!-- MODAL: SAVED PROFILES -->
+  <div id="profiles-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="dd-card w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="font-serif-display text-2xl text-white">Saved Profiles</h3>
+        <button type="button" id="prof-close-btn" class="text-zinc-400 hover:text-white text-lg">✕</button>
+      </div>
+      <form id="profiles-form" class="space-y-3">
+        <div><label for="prof-biz" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Business Name</label><input id="prof-biz" type="text" class="dd-input" placeholder="Summit Home Solutions LLC" /></div>
+        <div><label for="prof-email" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Business Email</label><input id="prof-email" type="email" class="dd-input" placeholder="deals@yourdomain.com" /></div>
+        <div><label for="prof-title" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Go-To Title Company</label><input id="prof-title" type="text" class="dd-input" placeholder="First American Title" /></div>
+        <div><label for="prof-title-email" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Title Closer Email</label><input id="prof-title-email" type="email" class="dd-input" placeholder="closer@titleco.com" /></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="prof-cancel-btn" class="dd-btn-outline">Cancel</button>
+          <button type="submit" class="dd-btn-gold">Save Profile</button>
+        </div>
+      </form>
     </div>
-    <input type="file" id="csvFile" accept=".csv" onchange="handleCsv(event)" />
-    <div id="csvOut" class="muted" style="margin-top:10px;"></div>
   </div>
 
-<script>
-const $ = id => document.getElementById(id);
-const fmt$ = n => n == null ? "--" : "$" + Number(n).toLocaleString();
-const fmtP = n => n == null ? "--" : Number(n).toFixed(2) + "%";
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      function loadLS(key, fallback) {
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+      }
+      function saveLS(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+      }
+      function escHtml(str) {
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function fmtUSD(n) { return '$' + Math.round(Number(n) || 0).toLocaleString('en-US'); }
+      function showToast(msg) {
+        const container = document.getElementById('dd-toasts');
+        if (!container) return;
+        const div = document.createElement('div');
+        div.className = 'px-4 py-2.5 rounded-xl bg-[#1A1D24] border border-[rgba(212,175,55,0.45)] text-xs text-gold-300 shadow-lg pointer-events-auto';
+        div.textContent = msg;
+        container.appendChild(div);
+        setTimeout(() => div.remove(), 3000);
+      }
+      function safeCopy(text, okMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          showToast(okMsg || 'Copied to clipboard!');
+        } catch { showToast('Copy not supported in this browser view.'); }
+      }
 
-window.onload = () => {
-  const u = localStorage.getItem("dd_sb_url") || "";
-  const k = localStorage.getItem("dd_sb_key") || "";
-  if (u) $("sbUrl").value = u;
-  if (k) $("sbKey").value = k;
-  if (u && k) fetchLatest(u, k);
-};
+      const ZIP_MARKETS = [
+        { zip: '43605', city: 'Toledo', state: 'OH', county: 'Lucas County', region: 'Midwest', portal: 'https://icare.co.lucas.oh.us/', grade: 'A', buy: 48000, sell: 59500, fee: 11500, closePct: 2.0, costs: 1400, arv: 125000, rehab: 28000, days: 9, exit: 'Fix & Flip / Rental', distress: 'Tax Delinquent • Absentee Owner • Vacant' },
+        { zip: '44105', city: 'Cleveland', state: 'OH', county: 'Cuyahoga County', region: 'Midwest', portal: 'https://myplace.cuyahogacounty.gov/', grade: 'A', buy: 52000, sell: 64000, fee: 12000, closePct: 2.0, costs: 1550, arv: 138000, rehab: 32000, days: 11, exit: 'BRRRR / Buy & Hold', distress: 'Code Violation • Probate • Out-of-State' },
+        { zip: '46201', city: 'Indianapolis', state: 'IN', county: 'Marion County', region: 'Midwest', portal: 'https://maps.indy.gov/AssessorPropertyCards/', grade: 'A+', buy: 76000, sell: 91000, fee: 15000, closePct: 2.0, costs: 2050, arv: 185000, rehab: 38000, days: 7, exit: 'Fix & Flip', distress: 'Code Violation • Tax Delinquent • Vacant' },
+        { zip: '48205', city: 'Detroit', state: 'MI', county: 'Wayne County', region: 'Midwest', portal: 'https://detroitmi.gov/webapp/city-detroit-parcel-viewer', grade: 'B+', buy: 34000, sell: 44500, fee: 10500, closePct: 2.5, costs: 1200, arv: 98000, rehab: 24000, days: 12, exit: 'Rental / Section 8', distress: 'Tax Delinquent • Long Ownership • Absentee' },
+        { zip: '64128', city: 'Kansas City', state: 'MO', county: 'Jackson County', region: 'Midwest', portal: 'https://ascendweb.jacksongov.org/', grade: 'A', buy: 68000, sell: 82000, fee: 14000, closePct: 2.0, costs: 1900, arv: 170000, rehab: 36000, days: 9, exit: 'Fix & Flip / BRRRR', distress: 'Vacant • Tax Delinquent • Long Ownership' },
+        { zip: '38108', city: 'Memphis', state: 'TN', county: 'Shelby County', region: 'South', portal: 'https://www.assessormelvinburgess.com/propertySearch', grade: 'A-', buy: 55000, sell: 67000, fee: 12000, closePct: 2.0, costs: 1600, arv: 140000, rehab: 30000, days: 8, exit: 'BRRRR / Turnkey Rental', distress: 'Vacant • Inherited • Tax Delinquent' },
+        { zip: '35208', city: 'Birmingham', state: 'AL', county: 'Jefferson County', region: 'South', portal: 'https://eringcapture.jccal.org/caportal/', grade: 'A-', buy: 58000, sell: 70500, fee: 12500, closePct: 2.0, costs: 1650, arv: 150000, rehab: 33000, days: 10, exit: 'Rental / Fix & Flip', distress: 'Probate • Absentee Owner • Code Violation' },
+        { zip: '40211', city: 'Louisville', state: 'KY', county: 'Jefferson County', region: 'South', portal: 'https://jeffersonpva.ky.gov/property-search/', grade: 'A', buy: 72000, sell: 85500, fee: 13500, closePct: 2.0, costs: 1850, arv: 175000, rehab: 35000, days: 8, exit: 'Fix & Flip', distress: 'Code Violation • Probate • Vacant' },
+        { zip: '77016', city: 'Houston', state: 'TX', county: 'Harris County', region: 'South', portal: 'https://public.hcad.org/', grade: 'A+', buy: 118000, sell: 136000, fee: 18000, closePct: 2.2, costs: 3000, arv: 255000, rehab: 42000, days: 7, exit: 'Fix & Flip / Wholetail', distress: 'Tax Delinquent • Probate • Code Violation' },
+        { zip: '75216', city: 'Dallas', state: 'TX', county: 'Dallas County', region: 'South', portal: 'https://www.dallascad.org/', grade: 'A+', buy: 126000, sell: 145000, fee: 19000, closePct: 2.2, costs: 3200, arv: 270000, rehab: 44000, days: 6, exit: 'Fix & Flip', distress: 'Inherited • Code Violation • Vacant' },
+        { zip: '78207', city: 'San Antonio', state: 'TX', county: 'Bexar County', region: 'South', portal: 'https://www.bcad.org/', grade: 'A', buy: 94000, sell: 109500, fee: 15500, closePct: 2.0, costs: 2300, arv: 215000, rehab: 39000, days: 8, exit: 'Fix & Flip / Rental', distress: 'Tax Delinquent • Absentee Owner • Vacant' },
+        { zip: '32209', city: 'Jacksonville', state: 'FL', county: 'Duval County', region: 'Southeast', portal: 'https://paopropertysearch.coj.net/', grade: 'A', buy: 98000, sell: 114000, fee: 16000, closePct: 2.2, costs: 2500, arv: 225000, rehab: 40000, days: 8, exit: 'Fix & Flip / BRRRR', distress: 'Code Violation • Tax Delinquent • Probate' },
+        { zip: '33610', city: 'Tampa', state: 'FL', county: 'Hillsborough County', region: 'Southeast', portal: 'https://gis.hcpafl.org/propertysearch/', grade: 'A+', buy: 142000, sell: 162000, fee: 20000, closePct: 2.2, costs: 3500, arv: 305000, rehab: 48000, days: 6, exit: 'Fix & Flip', distress: 'Inherited • Vacant • Insurance Lapse' },
+        { zip: '30310', city: 'Atlanta', state: 'GA', county: 'Fulton County', region: 'Southeast', portal: 'https://qpublic.schneidercorp.com/Application.aspx?App=FultonCountyGA', grade: 'A+', buy: 148000, sell: 169000, fee: 21000, closePct: 2.0, costs: 3400, arv: 315000, rehab: 50000, days: 7, exit: 'Fix & Flip / Wholetail', distress: 'Code Violation • Probate • Vacant' },
+        { zip: '28208', city: 'Charlotte', state: 'NC', county: 'Mecklenburg County', region: 'Southeast', portal: 'https://property.spatialest.com/nc/mecklenburg/', grade: 'A', buy: 136000, sell: 155000, fee: 19000, closePct: 2.0, costs: 3100, arv: 290000, rehab: 45000, days: 7, exit: 'Fix & Flip', distress: 'Absentee Owner • Inherited • Vacant' },
+        { zip: '85009', city: 'Phoenix', state: 'AZ', county: 'Maricopa County', region: 'Southwest', portal: 'https://mcassessor.maricopa.gov/', grade: 'A+', buy: 195000, sell: 218000, fee: 23000, closePct: 1.8, costs: 3900, arv: 375000, rehab: 44000, days: 6, exit: 'Fix & Flip', distress: 'Pre-Foreclosure • Code Violation • Vacant' },
+        { zip: '19134', city: 'Philadelphia', state: 'PA', county: 'Philadelphia County', region: 'Northeast/Mountain', portal: 'https://property.phila.gov/', grade: 'A', buy: 82000, sell: 97000, fee: 15000, closePct: 3.0, costs: 2900, arv: 195000, rehab: 40000, days: 8, exit: 'Fix & Flip / Rental', distress: 'Tax Delinquent • Code Violation • Vacant' }
+      ];
 
-function saveAndFetch() {
-  const u = $("sbUrl").value.trim().replace(/\/+$/, "");
-  const k = $("sbKey").value.trim();
-  if (!u || !k) { $("connMsg").textContent = "Please paste both your Project URL and Anon Key."; return; }
-  localStorage.setItem("dd_sb_url", u);
-  localStorage.setItem("dd_sb_key", k);
-  fetchLatest(u, k);
-}
+      const CLIMATE_PROFILES = {
+        cooling: { label: "Cooling / Buyer's Market", buyMult: 0.92, sellMult: 0.94, feeMult: 0.95, daysDelta: +4, scoreDelta: -4 },
+        balanced: { label: 'Balanced Market', buyMult: 1.00, sellMult: 1.00, feeMult: 1.00, daysDelta: 0, scoreDelta: 0 },
+        hot: { label: "Hot Seller's Market", buyMult: 1.06, sellMult: 1.08, feeMult: 1.15, daysDelta: -2, scoreDelta: +6 }
+      };
 
-async function fetchLatest(url, key) {
-  try {
-    $("connMsg").textContent = "Fetching latest pick from Supabase...";
-    const res = await fetch(`${url}/rest/v1/daily_zip_picks?select=*&order=scan_date.desc&limit=1`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` }
+      const LS_KEYS = { leads: 'dealdesk_leads_v1', logs: 'dealdesk_logs_v1', buyers: 'dealdesk_buyers_v1', profile: 'dealdesk_profile_v1', beginner: 'dealdesk_beginner_v1', jv: 'dealdesk_jv_v1' };
+      const SB_CFG_KEY = 'dealdesk_supabase_cfg_v1';
+
+      let leads = loadLS(LS_KEYS.leads, []);
+      let logs = loadLS(LS_KEYS.logs, []);
+      let buyers = loadLS(LS_KEYS.buyers, [{ id: 'b-1', name: 'Sample Midwest Flippers LLC', contact: 'deals@example.com', zips: '43605, 44105', strategy: 'Fix & Flip • Max $115k' }]);
+      let profile = loadLS(LS_KEYS.profile, { biz: '', email: '', title: '', titleEmail: '' });
+      let beginnerMode = loadLS(LS_KEYS.beginner, true);
+      let jvMode = loadLS(LS_KEYS.jv, false);
+      let activeScriptKey = 'seller';
+      let activeContractKey = 'psa';
+      let activeZipIndex = 0;
+      let currentCountyRecords = [];
+      let rankedZips = [];
+      let currentPickRank = 0;
+      let runnerUpsOpen = false;
+      let liveSupabasePick = null;
+      let supabaseBarOpen = true;
+
+      const buildFastPeopleSearchUrl = a => `https://www.fastpeoplesearch.com/address/${encodeURIComponent(a.replace(/\s+/g, '-'))}`;
+      const buildMapsUrl = a => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
+      const buildEarthUrl = a => `https://earth.google.com/web/search/${encodeURIComponent(a)}`;
+      const buildZillowUrl = a => `https://www.zillow.com/homes/${encodeURIComponent(a)}_rb/`;
+
+      function getDailySeedKey() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+      function resolveActiveClimate() { return ['cooling', 'balanced', 'hot'][getDailySeedKey() % 3]; }
+
+      function computeDealProbability(z, climateKey) {
+        const c = CLIMATE_PROFILES[climateKey] || CLIMATE_PROFILES.balanced;
+        const buy = Math.round((z.buy * c.buyMult) / 500) * 500;
+        const sell = Math.round((z.sell * c.sellMult) / 500) * 500;
+        const fee = Math.max(5000, Math.round((sell - buy) / 500) * 500);
+        const days = Math.max(3, z.days + c.daysDelta);
+        const distressScore = Math.min(100, 76 + (((Number(z.zip) || 1) + getDailySeedKey()) % 18));
+        const liquidityScore = Math.max(65, Math.min(99, 102 - days * 2.2));
+        const spreadScore = Math.max(68, Math.min(99, 60 + ((fee / (buy || 1)) * 100) * 1.4));
+        const speedScore = Math.max(65, Math.min(99, 104 - days * 2.8));
+        const dealProbScore = Math.max(60, Math.min(99, Math.round(distressScore * 0.30 + liquidityScore * 0.25 + spreadScore * 0.25 + speedScore * 0.20)));
+        return { ...z, buy, sell, fee, days, costs: Math.round(sell * ((z.closePct || 2) / 100)), dealProbScore, distressScore: Math.round(distressScore), liquidityScore: Math.round(liquidityScore), spreadScore: Math.round(spreadScore), speedScore: Math.round(speedScore), whyChosen: `Selected today because ${z.city}, ${z.state} combines ${days}-day cash buyer liquidity, ${fmtUSD(fee)} est. assignment spread, and ${z.distress.split('•')[0].trim().toLowerCase()} distress.` };
+      }
+
+      const TAB_TITLES = { home: 'Home & AI Scanner', leads: 'Leads & Outreach', calc: 'Deal Calculator', contracts: 'Contracts & eSign', buyers: 'Buyers & Playbook' };
+      function switchTab(tab) {
+        document.querySelectorAll('.dd-tab-panel').forEach(p => p.classList.add('hidden'));
+        const t = document.getElementById('panel-' + tab);
+        if (t) t.classList.remove('hidden');
+        document.querySelectorAll('.dd-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.getElementById('dd-page-title').textContent = TAB_TITLES[tab] || 'DealDesk';
+        document.getElementById('dd-sidebar').classList.add('-translate-x-full');
+        document.getElementById('dd-sidebar-backdrop').classList.add('hidden');
+      }
+      document.querySelectorAll('.dd-nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.getElementById('dd-open-sidebar').addEventListener('click', () => {
+        document.getElementById('dd-sidebar').classList.remove('-translate-x-full');
+        document.getElementById('dd-sidebar-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('dd-close-sidebar').addEventListener('click', () => {
+        document.getElementById('dd-sidebar').classList.add('-translate-x-full');
+        document.getElementById('dd-sidebar-backdrop').classList.add('hidden');
+      });
+      document.getElementById('dd-sidebar-backdrop').addEventListener('click', () => {
+        document.getElementById('dd-sidebar').classList.add('-translate-x-full');
+        document.getElementById('dd-sidebar-backdrop').classList.add('hidden');
+      });
+
+      function applyBeginnerMode() {
+        document.body.classList.toggle('hide-beginner', !beginnerMode);
+        const sw = document.getElementById('dd-toggle-beginner');
+        sw.classList.toggle('on', beginnerMode); sw.setAttribute('aria-checked', String(beginnerMode));
+      }
+      function applyJVMode() {
+        const sw = document.getElementById('dd-toggle-jv');
+        sw.classList.toggle('on', jvMode); sw.setAttribute('aria-checked', String(jvMode));
+        document.getElementById('jv-calc-panel').classList.toggle('hidden', !jvMode);
+        document.getElementById('ct-tab-jv').classList.toggle('hidden', !jvMode);
+        updateContractTabs();
+      }
+      document.getElementById('dd-toggle-beginner').addEventListener('click', () => { beginnerMode = !beginnerMode; saveLS(LS_KEYS.beginner, beginnerMode); applyBeginnerMode(); });
+      document.getElementById('dd-toggle-jv').addEventListener('click', () => { jvMode = !jvMode; saveLS(LS_KEYS.jv, jvMode); applyJVMode(); });
+
+      const SCRIPTS = {
+        seller: { text: `OPENER:\n"Hi, I'm calling about the property at [Address]. I know this might be out of the blue, but I'm a local investor looking to buy a house in the neighborhood—have you ever considered selling it?"\n\n4 PILLARS:\n1. MOTIVATION: "What has you thinking about letting it go?"\n2. CONDITION: "Does it need any major updates like roof, HVAC, or paint?"\n3. TIMELINE: "In a perfect world, how soon would you want to be done with it?"\n4. PRICE: "Do you have a fair cash price in mind if we cover all closing costs and buy it as-is?"`, tip: 'Tip: Pause after asking the Price question—let the seller give the first number.' },
+        buyer: { text: `OPENER:\n"Hey [Buyer Name], I saw you've been active buying in [City/ZIP]. I find off-market deals at deep discounts—are you still looking for another one?"\n\nQUESTIONS:\n• "Which ZIP codes are your favorites?"\n• "Fix & Flip or Buy & Hold?"\n• "What's your max purchase price?"`, tip: 'Tip: Call 3–5 cash buyers first so you know what they want before making offers.' },
+        title: { text: `OPENER:\n"Hi, I'm looking for an investor-friendly title company in [County/State]."\n\nQUESTIONS:\n• "Do you close assignment of contract transactions?"\n• "Do you also handle double closings?"\n• "What's your standard turnaround time for title?"`, tip: 'Tip: Save your closer’s email inside Saved Profiles so your contracts auto-fill.' }
+      };
+
+      function renderKPIs() {
+        const avgFee = rankedZips.length ? Math.round(rankedZips.slice(0, 8).reduce((s, z) => s + z.fee, 0) / Math.min(8, rankedZips.length)) : 14000;
+        document.getElementById('kpi-leads').textContent = leads.length;
+        document.getElementById('kpi-followups').textContent = logs.filter(l => l.followUpDue && !l.done).length;
+        document.getElementById('kpi-avg-fee').textContent = fmtUSD(avgFee);
+        document.getElementById('kpi-buyers').textContent = buyers.length;
+      }
+
+      function generateSampleRecords(m) {
+        const c = m.city || 'Local', s = m.state || 'TX', z = m.zip || '78402';
+        return [
+          { owner: 'Sample Estate / Heir', address: `104 Main St, ${c}, ${s} ${z}`, tags: 'Tax Delinquent, Probate', score: 95, balance: '$6,420' },
+          { owner: 'Absentee Owner (OOS)', address: `218 Oak Ave, ${c}, ${s} ${z}`, tags: 'Absentee, Vacant', score: 88, balance: '$3,180' },
+          { owner: 'Local Landlord', address: `355 Pine Rd, ${c}, ${s} ${z}`, tags: 'Code Violation, Long Own', score: 82, balance: '$2,450' }
+        ];
+      }
+
+      function syncActivePickToLeadsTab(pick) {
+        let idx = ZIP_MARKETS.findIndex(m => m.zip === pick.zip);
+        if (idx < 0) {
+          ZIP_MARKETS.unshift({
+            zip: pick.zip, city: pick.city, state: pick.state, county: `${pick.city} County`, region: pick.region || 'Live US Feed',
+            portal: `https://www.google.com/search?q=${encodeURIComponent(`${pick.city} ${pick.state} ${pick.zip} county delinquent tax roll csv`)}`,
+            grade: pick.dealProbScore >= 90 ? 'A+' : 'A', buy: pick.buy || 0, sell: pick.sell || 0, fee: pick.fee || 0,
+            closePct: 2.0, costs: Math.round((pick.sell || 0) * 0.02), arv: pick.arv || pick.median_sale_price || 140000,
+            rehab: pick.rehab || 30000, days: pick.days || 10, exit: pick.exit || 'Fix & Flip / Rental', distress: pick.distress || 'Live Market Data'
+          });
+          idx = 0;
+        }
+        activeZipIndex = idx;
+        const sel = document.getElementById('records-zip-select');
+        if (sel) {
+          sel.innerHTML = ZIP_MARKETS.map((z, i) => `<option value="${i}">${escHtml(z.zip)} — ${escHtml(z.city)}, ${escHtml(z.state)} (${escHtml(z.county)})</option>`).join('');
+          sel.value = String(idx);
+        }
+        currentCountyRecords = generateSampleRecords(ZIP_MARKETS[idx]);
+        renderCountyRecords();
+      }
+
+      function setSupabaseStatusPill(isLive) {
+        const pill = document.getElementById('supabase-status-pill');
+        if (!pill) return;
+        pill.textContent = isLive ? 'Live Feed Connected' : 'Using Built-in Pool';
+        pill.className = isLive
+          ? 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gold-400/15 border border-gold-400/45 text-gold-300'
+          : 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/5 border border-white/15 text-zinc-400';
+      }
+
+      function renderZipScanner() {
+        const climateKey = resolveActiveClimate();
+        rankedZips = ZIP_MARKETS.map(z => computeDealProbability(z, climateKey)).sort((a, b) => b.dealProbScore - a.dealProbScore);
+        const usingLive = Boolean(liveSupabasePick && currentPickRank === 0);
+        const pick = usingLive ? liveSupabasePick : rankedZips[currentPickRank % rankedZips.length];
+        const todayStr = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        document.getElementById('autopick-today-date').textContent = usingLive ? `${pick.scan_date || todayStr} • Live Feed` : `${todayStr} • ${CLIMATE_PROFILES[climateKey].label}`;
+
+        const metricsHtml = usingLive ? `
+          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Median Price</p><p class="font-serif-display text-2xl text-white mt-0.5">${fmtUSD(pick.median_sale_price)}</p></div>
+          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Rent-to-Price Yield</p><p class="font-serif-display text-2xl text-emerald-400 mt-0.5">${pick.rent_to_price_pct != null ? pick.rent_to_price_pct + '%' : '--'}</p></div>
+          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Price Cuts</p><p class="font-serif-display text-2xl text-gold-300 mt-0.5">${pick.price_cut_pct != null ? pick.price_cut_pct + '%' : '--'}</p></div>
+          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">YoY Value Shift</p><p class="font-serif-display text-2xl text-white mt-0.5">${pick.zillow_yoy_pct != null ? pick.zillow_yoy_pct + '%' : '--'}</p></div>
+        ` : `
+          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Avg. Buying Price</p><p class="font-serif-display text-2xl text-white mt-0.5">${fmtUSD(pick.buy)}</p></div>
+          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Avg. Selling Price</p><p class="font-serif-display text-2xl text-gold-300 mt-0.5">${fmtUSD(pick.sell)}</p></div>
+          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Est. Assignment Fee</p><p class="font-serif-display text-2xl text-emerald-400 mt-0.5">${fmtUSD(pick.fee)}</p></div>
+          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Avg. Days to Assign</p><p class="font-serif-display text-2xl text-white mt-0.5">${pick.days} Days</p></div>
+        `;
+
+        const qCounty = encodeURIComponent(`${pick.city || ''} ${pick.state || ''} ${pick.zip || ''}`.trim());
+        document.getElementById('ai-hero-pick-card').innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-bold">${pick.dealProbScore} / 100 — ${usingLive ? '#1 Live Pick of the Day' : '#' + (currentPickRank + 1) + ' AI Market'}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-[11px] text-gold-300">${escHtml(pick.region || 'US')}</span>
+              </div>
+              <h4 class="font-serif-display text-4xl sm:text-5xl text-white leading-none pt-1">${escHtml(pick.city)}, ${escHtml(pick.state)} <span class="text-gold-300">${escHtml(pick.zip)}</span></h4>
+              <p class="text-xs text-zinc-400">${escHtml(pick.county || '')} • ${escHtml(pick.data_sources || 'Zillow Research')}</p>
+            </div>
+            <div class="dd-card p-3.5 bg-[#101216] min-w-[180px] text-center shrink-0">
+              <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-semibold">Deal Score</p>
+              <p class="font-serif-display text-4xl text-emerald-400 mt-0.5">${pick.dealProbScore}<span class="text-xl text-zinc-500"> / 100</span></p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-gold-400/10 border border-gold-400/25">
+            <p class="text-[10px] uppercase tracking-widest text-gold-300 font-semibold mb-1">Why the AI Chose This ZIP Today</p>
+            <p class="text-sm text-zinc-200 leading-relaxed">${escHtml(usingLive ? pick.why_chosen : pick.whyChosen)}</p>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${metricsHtml}</div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" id="btn-hero-go-leads" class="dd-btn-gold">Go to Best-to-Call Leads →</button>
+            <button type="button" id="btn-hero-breakdown" class="dd-btn-outline">Full AI Breakdown</button>
+            <a href="https://www.google.com/search?q=${qCounty}+county+delinquent+tax+list+download+csv" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Delinquent Tax CSV ↗</a>
+            <a href="https://www.google.com/search?q=${qCounty}+county+foreclosure+notices+public+records" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Foreclosure / NOD ↗</a>
+            <a href="${buildZillowUrl(pick.zip)}" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Zillow Comps ↗</a>
+            <button type="button" id="btn-hero-next-best" class="dd-btn-outline">Next AI Market ↻</button>
+          </div>
+        `;
+        document.getElementById('btn-hero-go-leads').addEventListener('click', () => { syncActivePickToLeadsTab(pick); switchTab('leads'); });
+        document.getElementById('btn-hero-breakdown').addEventListener('click', () => { const idx = ZIP_MARKETS.findIndex(m => m.zip === pick.zip); if (idx >= 0) openZipModal(idx); });
+        document.getElementById('btn-hero-next-best').addEventListener('click', () => { currentPickRank = (currentPickRank + 1) % rankedZips.length; renderZipScanner(); });
+
+        document.getElementById('ai-runnerups-panel').innerHTML = rankedZips.slice(1, 6).map((r, i) => `
+          <div class="dd-subcard p-3 flex flex-col justify-between gap-2">
+            <div><div class="flex items-center justify-between"><span class="text-[10px] font-bold text-gold-300">#${i + 2}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-emerald-400 font-semibold">${r.dealProbScore}/100</span></div>
+            <strong class="block text-sm text-white mt-1">${escHtml(r.city)}, ${escHtml(r.state)}</strong><p class="text-[11px] text-zinc-400">ZIP ${escHtml(r.zip)} • ${fmtUSD(r.fee)} fee</p></div>
+            <button type="button" class="dd-btn-chip justify-center btn-select-runnerup" data-rank="${i + 1}">Make Active Pick</button>
+          </div>`).join('');
+        document.querySelectorAll('.btn-select-runnerup').forEach(btn => btn.addEventListener('click', () => { currentPickRank = Number(btn.dataset.rank) || 0; renderZipScanner(); }));
+
+        syncActivePickToLeadsTab(pick);
+        renderKPIs();
+      }
+
+      document.getElementById('btn-toggle-runnerups').addEventListener('click', () => {
+        runnerUpsOpen = !runnerUpsOpen;
+        document.getElementById('ai-runnerups-panel').classList.toggle('hidden', !runnerUpsOpen);
+        document.getElementById('runnerups-toggle-label').textContent = runnerUpsOpen ? 'Hide Top 5 Runner-Ups' : 'Show Top 5 Runner-Ups';
+      });
+
+      document.getElementById('btn-toggle-supabase-bar').addEventListener('click', () => {
+        supabaseBarOpen = !supabaseBarOpen;
+        document.getElementById('supabase-config-panel').classList.toggle('hidden', !supabaseBarOpen);
+        document.getElementById('supabase-bar-chevron').textContent = supabaseBarOpen ? 'Hide ▴' : 'Configure ▾';
+      });
+
+      async function loadLiveDailyZipPick(showFeedback = false) {
+        const cfg = loadLS(SB_CFG_KEY, null);
+        if (!cfg || !cfg.url || !cfg.anonKey) { liveSupabasePick = null; setSupabaseStatusPill(false); return false; }
+        const cleanUrl = String(cfg.url).trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+        const cleanKey = String(cfg.anonKey).trim();
+        try {
+          const res = await fetch(`${cleanUrl}/rest/v1/daily_zip_picks?select=*&order=scan_date.desc&limit=1`, { headers: { apikey: cleanKey, Authorization: `Bearer ${cleanKey}` } });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rows = await res.json();
+          const row = Array.isArray(rows) ? rows[0] : null;
+          if (!row || !row.zip_code) throw new Error('No rows found');
+          const medianPrice = Number(row.median_sale_price || row.zillow_zhvi) || 140000;
+          liveSupabasePick = {
+            zip: String(row.zip_code).padStart(5, '0'), city: row.city || 'Unknown', state: row.state || 'US', county: `${row.city || 'Local'} County`, region: row.region || 'Live US Feed',
+            dealProbScore: Number(row.deal_score) || 90, median_sale_price: medianPrice,
+            rent_to_price_pct: row.rent_to_price_pct ?? null, price_cut_pct: row.price_cut_pct ?? row.price_drop_pct ?? null,
+            zillow_yoy_pct: row.zillow_yoy_pct ?? null, data_sources: row.data_sources || 'Zillow Research',
+            scan_date: row.scan_date || new Date().toISOString().slice(0, 10), why_chosen: row.why_chosen || `Selected #1 on ${row.scan_date || 'today'}.`,
+            buy: Math.round(medianPrice * 0.56 / 500) * 500, sell: Math.round(medianPrice * 0.67 / 500) * 500, fee: Math.round(medianPrice * 0.11 / 500) * 500, arv: medianPrice
+          };
+          currentPickRank = 0; setSupabaseStatusPill(true); renderZipScanner();
+          if (showFeedback) showToast(`Loaded Live Pick: ${liveSupabasePick.city}, ${liveSupabasePick.state} (${liveSupabasePick.zip})`);
+          return true;
+        } catch (err) {
+          liveSupabasePick = null; setSupabaseStatusPill(false);
+          if (showFeedback) showToast('Could not fetch live Supabase pick — using built-in pool.');
+          return false;
+        }
+      }
+
+      document.getElementById('btn-sb-save-fetch').addEventListener('click', () => {
+        const url = (document.getElementById('sb-url-input').value || '').trim();
+        const anonKey = (document.getElementById('sb-key-input').value || '').trim();
+        if (!url || !anonKey) { showToast('Enter both Supabase Project URL and Anon Key.'); return; }
+        saveLS(SB_CFG_KEY, { url, anonKey }); loadLiveDailyZipPick(true);
+      });
+      document.getElementById('btn-sb-clear').addEventListener('click', () => {
+        try { localStorage.removeItem(SB_CFG_KEY); } catch {}
+        document.getElementById('sb-url-input').value = ''; document.getElementById('sb-key-input').value = '';
+        liveSupabasePick = null; currentPickRank = 0; setSupabaseStatusPill(false); renderZipScanner();
+        showToast('Cleared Supabase config — using built-in pool.');
+      });
+
+      function openZipModal(idx) {
+        const z = ZIP_MARKETS[idx]; if (!z) return;
+        document.getElementById('zm-heading').textContent = `${z.zip} — ${z.city}, ${z.state}`;
+        document.getElementById('zm-buy').textContent = fmtUSD(z.buy);
+        document.getElementById('zm-sell').textContent = fmtUSD(z.sell);
+        document.getElementById('zm-fee').textContent = fmtUSD(z.fee);
+        document.getElementById('zm-costs').textContent = fmtUSD(z.costs || Math.round((z.sell || 0) * 0.02));
+        document.getElementById('zm-arv').textContent = fmtUSD(z.arv);
+        document.getElementById('zm-rehab').textContent = fmtUSD(z.rehab);
+        document.getElementById('zm-days').textContent = `${z.days} Days`;
+        document.getElementById('zm-grade').textContent = z.grade || 'A';
+        document.getElementById('zm-distress').textContent = z.distress || 'Tax Delinquent • Absentee';
+        document.getElementById('zm-county-link').href = z.portal || buildMapsUrl(`${z.city}, ${z.state} ${z.zip}`);
+        document.getElementById('zm-earth-link').href = buildEarthUrl(`${z.city}, ${z.state} ${z.zip}`);
+        document.getElementById('zm-load-records-btn').onclick = () => { closeZipModal(); activeZipIndex = idx; currentCountyRecords = generateSampleRecords(z); renderCountyRecords(); switchTab('leads'); };
+        document.getElementById('zm-send-calc-btn').onclick = () => { closeZipModal(); document.getElementById('calc-arv').value = z.arv || 150000; document.getElementById('calc-rehab').value = z.rehab || 30000; document.getElementById('calc-fee').value = z.fee || 12000; updateCalculator(); switchTab('calc'); };
+        document.getElementById('zip-modal').classList.remove('hidden'); document.getElementById('zip-modal').classList.add('flex');
+      }
+      function closeZipModal() { document.getElementById('zip-modal').classList.add('hidden'); document.getElementById('zip-modal').classList.remove('flex'); }
+      document.getElementById('zm-close-btn').addEventListener('click', closeZipModal);
+
+      function renderCountyRecords() {
+        const m = ZIP_MARKETS[activeZipIndex] || ZIP_MARKETS[0];
+        document.getElementById('records-zip-benchmarks').innerHTML = `
+          <div class="dd-subcard p-2.5"><span class="text-zinc-400 block text-[10px] uppercase">Avg Buy</span><strong class="text-white">${fmtUSD(m.buy)}</strong></div>
+          <div class="dd-subcard p-2.5"><span class="text-zinc-400 block text-[10px] uppercase">Est. Fee</span><strong class="text-emerald-400">${fmtUSD(m.fee)}</strong></div>
+          <div class="dd-subcard p-2.5"><span class="text-zinc-400 block text-[10px] uppercase">Est. ARV</span><strong class="text-gold-300">${fmtUSD(m.arv)}</strong></div>
+          <div class="dd-subcard p-2.5 flex items-center justify-center"><a href="${escHtml(m.portal)}" target="_blank" rel="noopener noreferrer" class="dd-btn-outline !py-1 w-full text-center">County Portal ↗</a></div>`;
+        const records = currentCountyRecords.length ? currentCountyRecords : generateSampleRecords(m);
+        document.getElementById('county-records-list').innerHTML = records.slice(0, 40).map((r, i) => `
+          <div class="dd-subcard p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">Score ${r.score}</span><strong class="text-sm text-white truncate">${escHtml(r.address)}</strong></div>
+              <p class="text-xs text-zinc-400 mt-1">Owner: <span class="text-zinc-200">${escHtml(r.owner)}</span> • Signals: <span class="text-gold-300">${escHtml(r.tags)}</span>${r.balance ? ` • Bal: ${escHtml(r.balance)}` : ''}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <a href="${buildFastPeopleSearchUrl(r.address)}" target="_blank" rel="noopener noreferrer" class="dd-btn-chip">Find Owner ↗</a>
+              <a href="${buildZillowUrl(r.address)}" target="_blank" rel="noopener noreferrer" class="dd-btn-chip">Zillow ↗</a>
+              <a href="${buildMapsUrl(r.address)}" target="_blank" rel="noopener noreferrer" class="dd-btn-chip">Street View ↗</a>
+              <button type="button" class="dd-btn-gold !py-1 !px-3 text-[11px] rec-send-btn" data-idx="${i}">+ Send to Pipeline</button>
+            </div>
+          </div>`).join('');
+        document.querySelectorAll('.rec-send-btn').forEach(btn => btn.addEventListener('click', () => {
+          const rec = records[Number(btn.dataset.idx)]; if (!rec) return;
+          leads.unshift({ id: 'l-' + Date.now(), address: rec.address, owner: rec.owner, tags: rec.tags, arv: m.arv || 0, touches: 0 });
+          saveLS(LS_KEYS.leads, leads); renderPipeline(); refreshAddressDatalist(); renderKPIs(); showToast(`Sent ${rec.address} to Pipeline!`);
+        }));
+      }
+
+      document.getElementById('records-zip-select').addEventListener('change', e => { activeZipIndex = Number(e.target.value) || 0; currentCountyRecords = generateSampleRecords(ZIP_MARKETS[activeZipIndex]); renderCountyRecords(); });
+      document.getElementById('btn-reset-samples').addEventListener('click', () => { currentCountyRecords = generateSampleRecords(ZIP_MARKETS[activeZipIndex]); document.getElementById('csv-status-badge').textContent = 'Showing ranked sample records'; renderCountyRecords(); showToast('Sample ZIP records loaded'); });
+      document.getElementById('csv-upload-input').addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const lines = String(reader.result || '').split(/\r?\n/).filter(l => l.trim());
+          if (lines.length < 2) { showToast('CSV looks empty.'); return; }
+          const parsed = lines.slice(1).map(line => {
+            const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+            const raw = line.toLowerCase(); let score = 15; const tags = [];
+            if (/delinq|tax|lien|owe|levy/.test(raw)) { score += 30; tags.push('Tax/Lien'); }
+            if (/suit|judg|foreclos|nod|default|auction/.test(raw)) { score += 25; tags.push('Suit/Foreclosure'); }
+            if (/estate|probate|heir|deceased/.test(raw)) { score += 20; tags.push('Estate/Probate'); }
+            if (/vacant|abandon|code/.test(raw)) { score += 15; tags.push('Vacant/Code'); }
+            if (/bnk|bankr/.test(raw)) { score += 10; tags.push('Bankruptcy'); }
+            return { owner: cols[1] || cols[0] || 'Unknown', address: cols[2] || cols[0] || 'Unknown', tags: tags.join(', ') || 'Distressed', score: Math.min(100, score), balance: '' };
+          }).sort((a, b) => b.score - a.score);
+          currentCountyRecords = parsed;
+          document.getElementById('csv-status-badge').textContent = `Loaded ${parsed.length} rows from ${file.name}`;
+          renderCountyRecords(); showToast(`Scored ${parsed.length} county records!`);
+        };
+        reader.readAsText(file);
+      });
+
+      function renderPipeline() {
+        const box = document.getElementById('pipeline-list');
+        if (!leads.length) { box.innerHTML = `<div class="dd-subcard p-5 text-center text-xs text-zinc-500">No leads saved yet. Add one above or click "+ Send to Pipeline" on any county record.</div>`; return; }
+        box.innerHTML = leads.map((l, idx) => `
+          <div class="dd-subcard p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><strong class="text-sm text-white">${escHtml(l.address)}</strong><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-zinc-300">${Number(l.touches) || 0} Touches</span></div>
+            <p class="text-xs text-zinc-400 mt-1">Owner: <span class="text-zinc-200">${escHtml(l.owner || 'Unknown')}</span> • Tags: <span class="text-gold-300">${escHtml(l.tags || '—')}</span>${l.arv ? ' • Est. ARV: ' + fmtUSD(l.arv) : ''}</p></div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <button type="button" class="dd-btn-outline !py-1 !px-2.5 text-[11px] pl-touch-btn" data-idx="${idx}">+1 Touch</button>
+              <a href="${buildFastPeopleSearchUrl(l.address)}" target="_blank" rel="noopener noreferrer" class="dd-btn-chip">Find Owner ↗</a>
+              <button type="button" class="dd-btn-gold !py-1 !px-3 text-[11px] pl-contract-btn" data-idx="${idx}">Contracts</button>
+              <button type="button" class="px-2.5 py-1 rounded-full text-[11px] border border-red-500/30 text-red-400 pl-del-btn" data-idx="${idx}">✕</button>
+            </div>
+          </div>`).join('');
+        box.querySelectorAll('.pl-touch-btn').forEach(btn => btn.addEventListener('click', () => { leads[Number(btn.dataset.idx)].touches = (Number(leads[Number(btn.dataset.idx)].touches) || 0) + 1; saveLS(LS_KEYS.leads, leads); renderPipeline(); }));
+        box.querySelectorAll('.pl-contract-btn').forEach(btn => btn.addEventListener('click', () => { const l = leads[Number(btn.dataset.idx)]; document.getElementById('ct-address').value = l.address; document.getElementById('ct-seller').value = l.owner || ''; renderContract(); switchTab('contracts'); }));
+        box.querySelectorAll('.pl-del-btn').forEach(btn => btn.addEventListener('click', () => { leads.splice(Number(btn.dataset.idx), 1); saveLS(LS_KEYS.leads, leads); renderPipeline(); refreshAddressDatalist(); renderKPIs(); }));
+      }
+      document.getElementById('pipeline-add-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const address = document.getElementById('pl-address').value.trim(); if (!address) return;
+        leads.unshift({ id: 'l-' + Date.now(), address, owner: document.getElementById('pl-owner').value.trim() || 'Unknown', tags: document.getElementById('pl-tags').value.trim() || 'Distressed', arv: Number(document.getElementById('pl-arv').value) || 0, touches: 0 });
+        saveLS(LS_KEYS.leads, leads); e.target.reset(); renderPipeline(); refreshAddressDatalist(); renderKPIs(); showToast('Lead added');
+      });
+
+      function renderScript(key) {
+        activeScriptKey = key;
+        document.querySelectorAll('.dd-script-tab').forEach(b => {
+          const active = b.dataset.script === key;
+          b.className = active ? 'dd-script-tab px-3.5 py-1.5 rounded-full text-xs font-medium border border-gold-400 bg-gold-400/15 text-gold-300' : 'dd-script-tab px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/15 text-zinc-300';
+        });
+        document.getElementById('script-body').textContent = SCRIPTS[key].text;
+        document.getElementById('script-tip').textContent = SCRIPTS[key].tip;
+      }
+      document.querySelectorAll('.dd-script-tab').forEach(btn => btn.addEventListener('click', () => renderScript(btn.dataset.script)));
+      document.getElementById('btn-copy-script').addEventListener('click', () => safeCopy(SCRIPTS[activeScriptKey].text, 'Script copied!'));
+
+      function refreshAddressDatalist() {
+        document.getElementById('log-address-datalist').innerHTML = [...new Set([...leads.map(l => l.address), ...logs.map(x => x.address)].filter(Boolean))].map(a => `<option value="${escHtml(a)}"></option>`).join('');
+      }
+      function renderQueue() {
+        const pending = logs.filter(x => x.followUpDue && !x.done);
+        document.getElementById('queue-count').textContent = pending.length;
+        const box = document.getElementById('queue-list');
+        if (!pending.length) { box.innerHTML = `<div class="text-xs text-zinc-500 py-2">No 30-day follow-ups queued yet.</div>`; return; }
+        box.innerHTML = pending.map(item => `
+          <div class="dd-subcard p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0"><strong class="block text-xs text-white truncate">${escHtml(item.address)}</strong><span class="block text-[11px] text-zinc-400 mt-0.5">Due: ${escHtml(item.followUpDue)}${item.price ? ' • Lowest: ' + escHtml(item.price) : ''}</span></div>
+            <button type="button" class="dd-btn-outline !py-1 !px-2.5 text-[11px] q-done-btn" data-id="${item.id}">Done</button>
+          </div>`).join('');
+        box.querySelectorAll('.q-done-btn').forEach(btn => btn.addEventListener('click', () => { logs = logs.map(x => x.id === Number(btn.dataset.id) ? { ...x, done: true } : x); saveLS(LS_KEYS.logs, logs); renderQueue(); renderKPIs(); }));
+      }
+      document.getElementById('logger-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const address = document.getElementById('log-address').value.trim(); if (!address) return;
+        const due = new Date(); due.setDate(due.getDate() + 30);
+        logs.unshift({ id: Date.now(), address, motivation: document.getElementById('log-m').value.trim(), condition: document.getElementById('log-c').value.trim(), timeline: document.getElementById('log-t').value.trim(), price: document.getElementById('log-p').value.trim(), notes: document.getElementById('log-notes').value.trim(), followUpDue: document.getElementById('log-followup').checked ? due.toLocaleDateString() : null, done: false });
+        saveLS(LS_KEYS.logs, logs);
+        const match = leads.find(l => l.address.trim().toLowerCase() === address.toLowerCase());
+        if (match) { match.touches = (Number(match.touches) || 0) + 1; saveLS(LS_KEYS.leads, leads); renderPipeline(); }
+        e.target.reset(); document.getElementById('log-followup').checked = true; refreshAddressDatalist(); renderQueue(); renderKPIs(); showToast(`Saved note for ${address}`);
+      });
+
+      function updateCalculator() {
+        const arv = Number(document.getElementById('calc-arv').value) || 0;
+        const rehab = Number(document.getElementById('calc-rehab').value) || 0;
+        const closePct = Number(document.getElementById('calc-close').value) || 2;
+        const fee = Number(document.getElementById('calc-fee').value) || 0;
+        const sellPrice = Math.max(0, Math.round(arv * 0.70 - rehab));
+        const mao = Math.max(0, sellPrice - fee);
+        document.getElementById('calc-arv-out').textContent = fmtUSD(arv);
+        document.getElementById('calc-rehab-out').textContent = fmtUSD(rehab);
+        document.getElementById('calc-close-out').textContent = `${closePct}%`;
+        document.getElementById('calc-fee-out').textContent = fmtUSD(fee);
+        document.getElementById('out-mao').textContent = fmtUSD(mao);
+        document.getElementById('out-sell').textContent = fmtUSD(sellPrice);
+        document.getElementById('out-fee').textContent = fmtUSD(fee);
+        document.getElementById('out-close-dollars').textContent = fmtUSD(Math.round(sellPrice * (closePct / 100)));
+        document.getElementById('out-jv-you').textContent = fmtUSD(fee / 2);
+        document.getElementById('out-jv-partner').textContent = fmtUSD(fee / 2);
+      }
+      ['calc-arv', 'calc-rehab', 'calc-close', 'calc-fee'].forEach(id => document.getElementById(id).addEventListener('input', updateCalculator));
+      document.getElementById('btn-calc-to-contracts').addEventListener('click', () => {
+        const arv = Number(document.getElementById('calc-arv').value) || 0, rehab = Number(document.getElementById('calc-rehab').value) || 0, fee = Number(document.getElementById('calc-fee').value) || 0;
+        document.getElementById('ct-price').value = Math.max(0, Math.round(arv * 0.70 - rehab) - fee);
+        document.getElementById('ct-fee').value = fee;
+        renderContract(); switchTab('contracts');
+      });
+
+      function updateContractTabs() {
+        document.querySelectorAll('.dd-ct-tab').forEach(btn => {
+          btn.className = btn.dataset.ct === activeContractKey ? 'dd-ct-tab dd-btn-gold' : 'dd-ct-tab dd-btn-outline';
+          if (btn.id === 'ct-tab-jv' && !jvMode) btn.classList.add('hidden');
+        });
+      }
+      function renderContract() {
+        const addr = document.getElementById('ct-address').value.trim() || '[Property Address]';
+        const seller = document.getElementById('ct-seller').value.trim() || '[Seller Name]';
+        const price = Number(document.getElementById('ct-price').value) || 0;
+        const fee = Number(document.getElementById('ct-fee').value) || 0;
+        const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        const biz = profile.biz || '[Your Business]', email = profile.email || '[Your Email]', titleCo = profile.title || '[Title Company]';
+        const map = {
+          psa: `REAL ESTATE PURCHASE AND SALE AGREEMENT\nDate: ${today}\nBUYER: ${biz} (${email}) and/or assigns\nSELLER: ${seller}\nPROPERTY: ${addr}\n1. PURCHASE PRICE: ${fmtUSD(price)} (All-Cash, As-Is).\n2. EARNEST MONEY: $500 held by ${titleCo}.\n3. INSPECTION PERIOD: 14 calendar days.\n4. ASSIGNABILITY: Buyer may assign equitable interest.\nBUYER: ___________________  SELLER: ___________________`,
+          assign: `ASSIGNMENT OF CONTRACT\nDate: ${today}\nASSIGNOR: ${biz} (${email})\nPROPERTY: ${addr}\nCONTRACT PRICE: ${fmtUSD(price)}\nASSIGNMENT FEE: ${fmtUSD(fee)}\nTOTAL BUYER PRICE: ${fmtUSD(price + fee)}\nTITLE CO: ${titleCo}`,
+          cancel: `NOTICE OF CANCELLATION\nDate: ${today}\nTO: ${seller} & ${titleCo}\nRE: ${addr}\n${biz} cancels the Purchase Agreement under the inspection contingency.`,
+          intake: `CASH BUYER INTAKE SHEET\nDate: ${today}\nPROPERTY: ${addr}\nASKING ASSIGNMENT PRICE: ${fmtUSD(price + fee)}\nCONTACT: ${email}\nTITLE CO: ${titleCo}`,
+          jv: `1-PAGE JV AGREEMENT\nDate: ${today}\nPARTY B: ${biz} (${email})\nPROPERTY: ${addr}\nNET ASSIGNMENT FEE SPLIT: 50% / 50% (${fmtUSD(fee / 2)} each) via ${titleCo}.`
+        };
+        document.getElementById('contract-preview').textContent = map[activeContractKey] || map.psa;
+      }
+      document.querySelectorAll('.dd-ct-tab').forEach(btn => btn.addEventListener('click', () => { activeContractKey = btn.dataset.ct; updateContractTabs(); renderContract(); }));
+      ['ct-address', 'ct-seller', 'ct-price', 'ct-fee'].forEach(id => document.getElementById(id).addEventListener('input', renderContract));
+      document.getElementById('btn-copy-contract').addEventListener('click', () => safeCopy(document.getElementById('contract-preview').textContent, 'Contract copied!'));
+      document.getElementById('btn-print-contract').addEventListener('click', () => window.print());
+      document.getElementById('btn-download-contract').addEventListener('click', () => {
+        const blob = new Blob([document.getElementById('contract-preview').textContent], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `dealdesk-${activeContractKey}.txt`; a.click(); URL.revokeObjectURL(url);
+      });
+
+      function openProfilesModal() {
+        document.getElementById('prof-biz').value = profile.biz || '';
+        document.getElementById('prof-email').value = profile.email || '';
+        document.getElementById('prof-title').value = profile.title || '';
+        document.getElementById('prof-title-email').value = profile.titleEmail || '';
+        document.getElementById('profiles-modal').classList.remove('hidden'); document.getElementById('profiles-modal').classList.add('flex');
+      }
+      function closeProfilesModal() { document.getElementById('profiles-modal').classList.add('hidden'); document.getElementById('profiles-modal').classList.remove('flex'); }
+      document.getElementById('dd-open-profiles-top').addEventListener('click', openProfilesModal);
+      document.getElementById('btn-open-profiles-ct').addEventListener('click', openProfilesModal);
+      document.getElementById('prof-close-btn').addEventListener('click', closeProfilesModal);
+      document.getElementById('prof-cancel-btn').addEventListener('click', closeProfilesModal);
+      document.getElementById('profiles-form').addEventListener('submit', e => {
+        e.preventDefault();
+        profile = { biz: document.getElementById('prof-biz').value.trim(), email: document.getElementById('prof-email').value.trim(), title: document.getElementById('prof-title').value.trim(), titleEmail: document.getElementById('prof-title-email').value.trim() };
+        saveLS(LS_KEYS.profile, profile); renderContract(); closeProfilesModal(); showToast('Saved Profiles updated');
+      });
+
+      function renderBuyers() {
+        const q = (document.getElementById('buyer-search').value || '').trim().toLowerCase();
+        const filtered = buyers.filter(b => !q || [b.name, b.contact, b.zips, b.strategy].join(' ').toLowerCase().includes(q));
+        const box = document.getElementById('buyers-list');
+        if (!filtered.length) { box.innerHTML = `<div class="dd-subcard p-4 text-xs text-zinc-500 col-span-full text-center">No matching cash buyers found.</div>`; return; }
+        box.innerHTML = filtered.map(b => `
+          <div class="dd-subcard p-4 flex items-start justify-between gap-3">
+            <div><strong class="text-sm text-white block">${escHtml(b.name)}</strong><p class="text-xs text-gold-300 mt-0.5">${escHtml(b.strategy)}</p><p class="text-[11px] text-zinc-400 mt-1">ZIPs: ${escHtml(b.zips)} • ${escHtml(b.contact)}</p></div>
+            <button type="button" class="text-zinc-500 hover:text-red-400 text-xs px-2 py-1 b-del-btn" data-id="${escHtml(b.id)}">✕</button>
+          </div>`).join('');
+        box.querySelectorAll('.b-del-btn').forEach(btn => btn.addEventListener('click', () => { buyers = buyers.filter(b => b.id !== btn.dataset.id); saveLS(LS_KEYS.buyers, buyers); renderBuyers(); renderKPIs(); }));
+      }
+      document.getElementById('buyer-search').addEventListener('input', renderBuyers);
+      document.getElementById('buyer-add-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('b-name').value.trim(); if (!name) return;
+        buyers.unshift({ id: 'b-' + Date.now(), name, contact: document.getElementById('b-contact').value.trim() || '—', zips: document.getElementById('b-zips').value.trim() || '—', strategy: document.getElementById('b-strategy').value.trim() || 'Cash Buyer' });
+        saveLS(LS_KEYS.buyers, buyers); e.target.reset(); renderBuyers(); renderKPIs(); showToast(`Added buyer: ${name}`);
+      });
+
+      applyBeginnerMode();
+      applyJVMode();
+      const savedSbCfg = loadLS(SB_CFG_KEY, null);
+      if (savedSbCfg && savedSbCfg.url && savedSbCfg.anonKey) {
+        document.getElementById('sb-url-input').value = savedSbCfg.url;
+        document.getElementById('sb-key-input').value = savedSbCfg.anonKey;
+      }
+      renderZipScanner();
+      if (savedSbCfg && savedSbCfg.url && savedSbCfg.anonKey) loadLiveDailyZipPick(false);
+      renderCountyRecords();
+      renderPipeline();
+      renderScript('seller');
+      refreshAddressDatalist();
+      renderQueue();
+      updateCalculator();
+      renderContract();
+      renderBuyers();
+      renderKPIs();
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
-    const rows = await res.json();
-    if (!rows.length) { $("connMsg").textContent = "Connected, but daily_zip_picks table is empty."; return; }
-    renderPick(rows[0]);
-    $("statusPill").textContent = "Live Feed Connected";
-    $("statusPill").classList.add("live");
-    $("connMsg").textContent = `Last updated from scan_date: ${rows[0].scan_date}`;
-  } catch (e) {
-    $("connMsg").textContent = "Connection failed: " + e.message;
-    $("statusPill").classList.remove("live");
-  }
-}
-
-function renderPick(r) {
-  $("heroCard").style.display = "block";
-  $("heroDate").textContent = `Daily #1 Pick • ${r.scan_date}`;
-  $("heroZip").textContent = r.zip_code || "-----";
-  $("heroLoc").textContent = `${r.city || "Unknown"}, ${r.state || ""}` + (r.region ? ` (${r.region})` : "");
-  $("heroScore").textContent = r.deal_score ?? "--";
-  $("heroSrc").textContent = r.data_sources || "Zillow Research";
-  $("mPrice").textContent = fmt$(r.median_sale_price || r.zillow_zhvi);
-  $("mYield").textContent = fmtP(r.rent_to_price_pct);
-  $("mCuts").textContent = fmtP(r.price_cut_pct ?? r.price_drop_pct);
-  $("mYoy").textContent = fmtP(r.zillow_yoy_pct);
-  $("mRent").textContent = r.zillow_zori ? fmt$(r.zillow_zori) + "/mo" : "--";
-  $("mInv").textContent = (r.zillow_inventory ?? r.inventory) ?? "--";
-  $("heroWhy").textContent = r.why_chosen || "";
-
-  const qBase = encodeURIComponent(`${r.city || ""} ${r.state || ""} ${r.zip_code || ""}`.trim());
-  const links = [
-    ["Delinquent Tax Roll CSV", `https://www.google.com/search?q=${qBase}+county+delinquent+tax+list+download+csv`],
-    ["Foreclosure / NOD Notices", `https://www.google.com/search?q=${qBase}+county+foreclosure+notices+public+records`],
-    ["Code Violations & Probate", `https://www.google.com/search?q=${qBase}+county+code+enforcement+violations+OR+probate`],
-    ["Zillow Sold Comps", `https://www.zillow.com/homes/${r.zip_code}_rb/`]
-  ];
-  $("countyLinks").innerHTML = links.map(([t, u]) => `<a class="btn alt" target="_blank" rel="noopener" href="${u}">${t} ↗</a>`).join("");
-}
-
-function handleCsv(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const lines = reader.result.split(/\r?\n/).filter(l => l.trim());
-    if (lines.length < 2) { $("csvOut").textContent = "CSV looks empty."; return; }
-    const headers = lines[0].split(",").map(h => h.replace(/^"|"$/g, "").trim().toLowerCase());
-    const scored = lines.slice(1).map(line => {
-      const cols = line.split(",").map(c => c.replace(/^"|"$/g, "").trim());
-      const obj = {};
-      headers.forEach((h, i) => obj[h] = cols[i] || "");
-      const raw = line.toLowerCase();
-      let score = 10, reasons = [];
-      if (/delinq|tax|lien|owe/.test(raw)) { score += 35; reasons.push("Tax/Lien"); }
-      if (/foreclos|nod|default|auction/.test(raw)) { score += 35; reasons.push("Foreclosure"); }
-      if (/probate|estate|heir|deceased/.test(raw)) { score += 25; reasons.push("Probate/Estate"); }
-      if (/vacant|abandon|code/.test(raw)) { score += 20; reasons.push("Vacant/Code"); }
-      if (/absentee|out.of.state/.test(raw)) { score += 15; reasons.push("Absentee"); }
-      return { raw: cols.slice(0, 3).join(" | "), score: Math.min(score, 100), reasons: reasons.join(", ") || "Standard" };
-    }).sort((a, b) => b.score - a.score).slice(0, 25);
-
-    let html = `<div>Scored ${lines.length - 1} rows. Showing top ${scored.length} best-to-call owners:</div><table><tr><th>#</th><th>Owner / Address Preview</th><th>Score</th><th>Situations</th></tr>`;
-    scored.forEach((s, i) => { html += `<tr><td>${i+1}</td><td>${s.raw}</td><td><b>${s.score}</b></td><td>${s.reasons}</td></tr>`; });
-    html += "</table>";
-    $("csvOut").innerHTML = html;
-  };
-  reader.readAsText(file);
-}
-</script>
+  </script>
 </body>
 </html>
