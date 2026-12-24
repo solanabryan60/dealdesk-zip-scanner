@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DealDesk — Live Daily ZIP & County Distress Scorer</title>
+  <style>
+    :root { --bg:#0b0f17; --card:#141b29; --border:#253147; --text:#eef2f7; --muted:#8fa0b8; --accent:#22c55e; --blue:#3b82f6; --warn:#f59e0b; }
+    * { box-sizing:border-box; font-family:Inter,system-ui,-apple-system,sans-serif; }
+    body { margin:0; padding:16px; background:var(--bg); color:var(--text); max-width:920px; margin-inline:auto; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:14px; }
+    h1 { margin:0 0 4px; font-size:22px; }
+    h2 { margin:0 0 10px; font-size:16px; }
+    .muted { color:var(--muted); font-size:13px; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#1e293b; color:var(--muted); }
+    .pill.live { background:#052e16; color:#4ade80; border:1px solid #166534; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    input, button { padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); font-size:14px; }
+    input { flex:1; min-width:190px; }
+    button, .btn { cursor:pointer; background:var(--blue); border:none; font-weight:600; color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:6px; padding:10px 14px; border-radius:8px; font-size:13px; }
+    button.green { background:var(--accent); color:#052e16; }
+    .btn.alt { background:#1e293b; border:1px solid var(--border); color:var(--text); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:14px 0; }
+    .stat { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .stat .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+    .stat .val { font-size:20px; font-weight:700; margin-top:4px; }
+    .zip-hero { font-size:32px; font-weight:800; color:#4ade80; letter-spacing:.02em; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;">
+      <div>
+        <h1>DealDesk</h1>
+        <div class="muted">Automated Daily ZIP Scanner + Free County Distress Scorer</div>
+      </div>
+      <span id="statusPill" class="pill">Not Connected</span>
+    </div>
+  </div>
+
+  <!-- Supabase Connection -->
+  <div class="card">
+    <h2>Live Nationwide Feed (Supabase)</h2>
+    <div class="row">
+      <input id="sbUrl" placeholder="Project URL (https://xxxx.supabase.co)" />
+      <input id="sbKey" placeholder="Publishable / Public Anon Key" />
+      <button class="green" onclick="saveAndFetch()">Save &amp; Fetch Live Pick</button>
+    </div>
+    <div id="connMsg" class="muted" style="margin-top:8px;">Saved locally in your browser. Safe to use your public/anon key here.</div>
+  </div>
+
+  <!-- Hero Card -->
+  <div class="card" id="heroCard" style="display:none;">
+    <div class="row" style="justify-content:space-between;">
+      <div>
+        <div class="muted" id="heroDate">Today's #1 Pick</div>
+        <div class="zip-hero" id="heroZip">-----</div>
+        <div style="font-size:16px;font-weight:600;" id="heroLoc">City, ST</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="muted">Deal Score</div>
+        <div style="font-size:34px;font-weight:800;color:#60a5fa;" id="heroScore">--</div>
+        <span class="pill" id="heroSrc">Source</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="stat"><div class="label">Median Price</div><div class="val" id="mPrice">--</div></div>
+      <div class="stat"><div class="label">Rent-to-Price Yield</div><div class="val" id="mYield">--</div></div>
+      <div class="stat"><div class="label">Zillow Price Cuts</div><div class="val" id="mCuts">--</div></div>
+      <div class="stat"><div class="label">YoY Value Shift</div><div class="val" id="mYoy">--</div></div>
+      <div class="stat"><div class="label">Monthly Rent (ZORI)</div><div class="val" id="mRent">--</div></div>
+      <div class="stat"><div class="label">Active Inventory</div><div class="val" id="mInv">--</div></div>
+    </div>
+
+    <div class="muted" id="heroWhy" style="background:#0f172a;padding:12px;border-radius:8px;border:1px solid var(--border);margin-bottom:14px;"></div>
+
+    <h2>One-Click Free County Record Finders (Today's Winning Area)</h2>
+    <div class="row" id="countyLinks"></div>
+  </div>
+
+  <!-- Free County CSV Scorer -->
+  <div class="card">
+    <h2>County Records &amp; Best-to-Call CSV Scorer ($0 Free)</h2>
+    <div class="muted" style="margin-bottom:10px;">
+      Upload any delinquent tax, foreclosure, or probate CSV you download from the winning county's free portal. DealDesk scores each owner's likelihood to sell right inside your browser.
+    </div>
+    <input type="file" id="csvFile" accept=".csv" onchange="handleCsv(event)" />
+    <div id="csvOut" class="muted" style="margin-top:10px;"></div>
+  </div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt$ = n => n == null ? "--" : "$" + Number(n).toLocaleString();
+const fmtP = n => n == null ? "--" : Number(n).toFixed(2) + "%";
+
+window.onload = () => {
+  const u = localStorage.getItem("dd_sb_url") || "";
+  const k = localStorage.getItem("dd_sb_key") || "";
+  if (u) $("sbUrl").value = u;
+  if (k) $("sbKey").value = k;
+  if (u && k) fetchLatest(u, k);
+};
+
+function saveAndFetch() {
+  const u = $("sbUrl").value.trim().replace(/\/+$/, "");
+  const k = $("sbKey").value.trim();
+  if (!u || !k) { $("connMsg").textContent = "Please paste both your Project URL and Anon Key."; return; }
+  localStorage.setItem("dd_sb_url", u);
+  localStorage.setItem("dd_sb_key", k);
+  fetchLatest(u, k);
+}
+
+async function fetchLatest(url, key) {
+  try {
+    $("connMsg").textContent = "Fetching latest pick from Supabase...";
+    const res = await fetch(`${url}/rest/v1/daily_zip_picks?select=*&order=scan_date.desc&limit=1`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+    const rows = await res.json();
+    if (!rows.length) { $("connMsg").textContent = "Connected, but daily_zip_picks table is empty."; return; }
+    renderPick(rows[0]);
+    $("statusPill").textContent = "Live Feed Connected";
+    $("statusPill").classList.add("live");
+    $("connMsg").textContent = `Last updated from scan_date: ${rows[0].scan_date}`;
+  } catch (e) {
+    $("connMsg").textContent = "Connection failed: " + e.message;
+    $("statusPill").classList.remove("live");
+  }
+}
+
+function renderPick(r) {
+  $("heroCard").style.display = "block";
+  $("heroDate").textContent = `Daily #1 Pick • ${r.scan_date}`;
+  $("heroZip").textContent = r.zip_code || "-----";
+  $("heroLoc").textContent = `${r.city || "Unknown"}, ${r.state || ""}` + (r.region ? ` (${r.region})` : "");
+  $("heroScore").textContent = r.deal_score ?? "--";
+  $("heroSrc").textContent = r.data_sources || "Zillow Research";
+  $("mPrice").textContent = fmt$(r.median_sale_price || r.zillow_zhvi);
+  $("mYield").textContent = fmtP(r.rent_to_price_pct);
+  $("mCuts").textContent = fmtP(r.price_cut_pct ?? r.price_drop_pct);
+  $("mYoy").textContent = fmtP(r.zillow_yoy_pct);
+  $("mRent").textContent = r.zillow_zori ? fmt$(r.zillow_zori) + "/mo" : "--";
+  $("mInv").textContent = (r.zillow_inventory ?? r.inventory) ?? "--";
+  $("heroWhy").textContent = r.why_chosen || "";
+
+  const qBase = encodeURIComponent(`${r.city || ""} ${r.state || ""} ${r.zip_code || ""}`.trim());
+  const links = [
+    ["Delinquent Tax Roll CSV", `https://www.google.com/search?q=${qBase}+county+delinquent+tax+list+download+csv`],
+    ["Foreclosure / NOD Notices", `https://www.google.com/search?q=${qBase}+county+foreclosure+notices+public+records`],
+    ["Code Violations & Probate", `https://www.google.com/search?q=${qBase}+county+code+enforcement+violations+OR+probate`],
+    ["Zillow Sold Comps", `https://www.zillow.com/homes/${r.zip_code}_rb/`]
+  ];
+  $("countyLinks").innerHTML = links.map(([t, u]) => `<a class="btn alt" target="_blank" rel="noopener" href="${u}">${t} ↗</a>`).join("");
+}
+
+function handleCsv(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const lines = reader.result.split(/\r?\n/).filter(l => l.trim());
+    if (lines.length < 2) { $("csvOut").textContent = "CSV looks empty."; return; }
+    const headers = lines[0].split(",").map(h => h.replace(/^"|"$/g, "").trim().toLowerCase());
+    const scored = lines.slice(1).map(line => {
+      const cols = line.split(",").map(c => c.replace(/^"|"$/g, "").trim());
+      const obj = {};
+      headers.forEach((h, i) => obj[h] = cols[i] || "");
+      const raw = line.toLowerCase();
+      let score = 10, reasons = [];
+      if (/delinq|tax|lien|owe/.test(raw)) { score += 35; reasons.push("Tax/Lien"); }
+      if (/foreclos|nod|default|auction/.test(raw)) { score += 35; reasons.push("Foreclosure"); }
+      if (/probate|estate|heir|deceased/.test(raw)) { score += 25; reasons.push("Probate/Estate"); }
+      if (/vacant|abandon|code/.test(raw)) { score += 20; reasons.push("Vacant/Code"); }
+      if (/absentee|out.of.state/.test(raw)) { score += 15; reasons.push("Absentee"); }
+      return { raw: cols.slice(0, 3).join(" | "), score: Math.min(score, 100), reasons: reasons.join(", ") || "Standard" };
+    }).sort((a, b) => b.score - a.score).slice(0, 25);
+
+    let html = `<div>Scored ${lines.length - 1} rows. Showing top ${scored.length} best-to-call owners:</div><table><tr><th>#</th><th>Owner / Address Preview</th><th>Score</th><th>Situations</th></tr>`;
+    scored.forEach((s, i) => { html += `<tr><td>${i+1}</td><td>${s.raw}</td><td><b>${s.score}</b></td><td>${s.reasons}</td></tr>`; });
+    html += "</table>";
+    $("csvOut").innerHTML = html;
+  };
+  reader.readAsText(file);
+}
+</script>
+</body>
+</html>
