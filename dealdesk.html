@@ -92,8 +92,8 @@
       </div>
 
       <div class="dd-subcard p-3 text-[11px] text-zinc-400 leading-relaxed">
-        <strong class="text-gold-300 block mb-1">No-License Focus</strong>
-        All daily AI ZIP codes highlight US markets commonly used for equitable-interest wholesaling. Always verify local disclosure rules.
+        <strong class="text-gold-300 block mb-1">38-State No-License Focus</strong>
+        Excludes IL, VA, PA, OK, SC, KY, NE, IA, RI, DE, OR, and CT. Always verify local disclosure rules before contracting.
       </div>
     </aside>
 
@@ -151,7 +151,7 @@
               <div>
                 <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-300 font-semibold mb-2">AI Pick of the Day • Zero-Choice Auto-Pick</span>
                 <h3 class="font-serif-display text-2xl sm:text-4xl text-white">Highest Probability US Market to Close</h3>
-                <p class="text-xs text-zinc-400 mt-1">Pulls your live daily Supabase winner when connected, or falls back to the built-in 32-ZIP rotation.</p>
+                <p class="text-xs text-zinc-400 mt-1">Tap the ZIP code below to open the <strong class="text-gold-300">Full AI Breakdown</strong> popup with all buy/sell numbers and county links.</p>
               </div>
               <span id="autopick-today-date" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300 font-medium">Today</span>
             </div>
@@ -288,29 +288,14 @@
                   <datalist id="log-address-datalist"></datalist>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label for="log-m" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Motivation</label>
-                    <input id="log-m" type="text" class="dd-input" placeholder="e.g., Inherited, tired landlord" />
-                  </div>
-                  <div>
-                    <label for="log-c" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Condition</label>
-                    <input id="log-c" type="text" class="dd-input" placeholder="e.g., Needs roof + paint" />
-                  </div>
+                  <div><label for="log-m" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Motivation</label><input id="log-m" type="text" class="dd-input" placeholder="e.g., Inherited, tired landlord" /></div>
+                  <div><label for="log-c" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Condition</label><input id="log-c" type="text" class="dd-input" placeholder="e.g., Needs roof + paint" /></div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label for="log-t" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Timeline</label>
-                    <input id="log-t" type="text" class="dd-input" placeholder="e.g., Wants out in 30 days" />
-                  </div>
-                  <div>
-                    <label for="log-p" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Price / Lowest #</label>
-                    <input id="log-p" type="text" class="dd-input" placeholder="e.g., $52,000" />
-                  </div>
+                  <div><label for="log-t" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Timeline</label><input id="log-t" type="text" class="dd-input" placeholder="e.g., Wants out in 30 days" /></div>
+                  <div><label for="log-p" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Price / Lowest #</label><input id="log-p" type="text" class="dd-input" placeholder="e.g., $52,000" /></div>
                 </div>
-                <div>
-                  <label for="log-notes" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Extra Notes</label>
-                  <textarea id="log-notes" rows="2" class="dd-input" placeholder="Best callback time, tenant info, mood..."></textarea>
-                </div>
+                <div><label for="log-notes" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1 font-semibold">Extra Notes</label><textarea id="log-notes" rows="2" class="dd-input" placeholder="Best callback time, tenant info, mood..."></textarea></div>
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer"><input id="log-followup" type="checkbox" checked class="accent-[#D4AF37] w-4 h-4" />Schedule 30-day follow-up</label>
                   <button type="submit" class="dd-btn-gold">Save Note &amp; +1 Touch</button>
@@ -450,7 +435,7 @@
     </div>
   </div>
 
-  <!-- MODAL: ZIP DEEP-DIVE -->
+  <!-- MODAL: ZIP DEEP-DIVE (FULL AI BREAKDOWN) -->
   <div id="zip-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
     <div class="dd-card w-full max-w-4xl max-h-[92vh] overflow-y-auto p-5 sm:p-7 space-y-5">
       <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
@@ -538,7 +523,6 @@
         { zip: '64128', city: 'Kansas City', state: 'MO', county: 'Jackson County', region: 'Midwest', portal: 'https://ascendweb.jacksongov.org/', grade: 'A', buy: 68000, sell: 82000, fee: 14000, closePct: 2.0, costs: 1900, arv: 170000, rehab: 36000, days: 9, exit: 'Fix & Flip / BRRRR', distress: 'Vacant • Tax Delinquent • Long Ownership' },
         { zip: '38108', city: 'Memphis', state: 'TN', county: 'Shelby County', region: 'South', portal: 'https://www.assessormelvinburgess.com/propertySearch', grade: 'A-', buy: 55000, sell: 67000, fee: 12000, closePct: 2.0, costs: 1600, arv: 140000, rehab: 30000, days: 8, exit: 'BRRRR / Turnkey Rental', distress: 'Vacant • Inherited • Tax Delinquent' },
         { zip: '35208', city: 'Birmingham', state: 'AL', county: 'Jefferson County', region: 'South', portal: 'https://eringcapture.jccal.org/caportal/', grade: 'A-', buy: 58000, sell: 70500, fee: 12500, closePct: 2.0, costs: 1650, arv: 150000, rehab: 33000, days: 10, exit: 'Rental / Fix & Flip', distress: 'Probate • Absentee Owner • Code Violation' },
-        { zip: '40211', city: 'Louisville', state: 'KY', county: 'Jefferson County', region: 'South', portal: 'https://jeffersonpva.ky.gov/property-search/', grade: 'A', buy: 72000, sell: 85500, fee: 13500, closePct: 2.0, costs: 1850, arv: 175000, rehab: 35000, days: 8, exit: 'Fix & Flip', distress: 'Code Violation • Probate • Vacant' },
         { zip: '77016', city: 'Houston', state: 'TX', county: 'Harris County', region: 'South', portal: 'https://public.hcad.org/', grade: 'A+', buy: 118000, sell: 136000, fee: 18000, closePct: 2.2, costs: 3000, arv: 255000, rehab: 42000, days: 7, exit: 'Fix & Flip / Wholetail', distress: 'Tax Delinquent • Probate • Code Violation' },
         { zip: '75216', city: 'Dallas', state: 'TX', county: 'Dallas County', region: 'South', portal: 'https://www.dallascad.org/', grade: 'A+', buy: 126000, sell: 145000, fee: 19000, closePct: 2.2, costs: 3200, arv: 270000, rehab: 44000, days: 6, exit: 'Fix & Flip', distress: 'Inherited • Code Violation • Vacant' },
         { zip: '78207', city: 'San Antonio', state: 'TX', county: 'Bexar County', region: 'South', portal: 'https://www.bcad.org/', grade: 'A', buy: 94000, sell: 109500, fee: 15500, closePct: 2.0, costs: 2300, arv: 215000, rehab: 39000, days: 8, exit: 'Fix & Flip / Rental', distress: 'Tax Delinquent • Absentee Owner • Vacant' },
@@ -546,8 +530,7 @@
         { zip: '33610', city: 'Tampa', state: 'FL', county: 'Hillsborough County', region: 'Southeast', portal: 'https://gis.hcpafl.org/propertysearch/', grade: 'A+', buy: 142000, sell: 162000, fee: 20000, closePct: 2.2, costs: 3500, arv: 305000, rehab: 48000, days: 6, exit: 'Fix & Flip', distress: 'Inherited • Vacant • Insurance Lapse' },
         { zip: '30310', city: 'Atlanta', state: 'GA', county: 'Fulton County', region: 'Southeast', portal: 'https://qpublic.schneidercorp.com/Application.aspx?App=FultonCountyGA', grade: 'A+', buy: 148000, sell: 169000, fee: 21000, closePct: 2.0, costs: 3400, arv: 315000, rehab: 50000, days: 7, exit: 'Fix & Flip / Wholetail', distress: 'Code Violation • Probate • Vacant' },
         { zip: '28208', city: 'Charlotte', state: 'NC', county: 'Mecklenburg County', region: 'Southeast', portal: 'https://property.spatialest.com/nc/mecklenburg/', grade: 'A', buy: 136000, sell: 155000, fee: 19000, closePct: 2.0, costs: 3100, arv: 290000, rehab: 45000, days: 7, exit: 'Fix & Flip', distress: 'Absentee Owner • Inherited • Vacant' },
-        { zip: '85009', city: 'Phoenix', state: 'AZ', county: 'Maricopa County', region: 'Southwest', portal: 'https://mcassessor.maricopa.gov/', grade: 'A+', buy: 195000, sell: 218000, fee: 23000, closePct: 1.8, costs: 3900, arv: 375000, rehab: 44000, days: 6, exit: 'Fix & Flip', distress: 'Pre-Foreclosure • Code Violation • Vacant' },
-        { zip: '19134', city: 'Philadelphia', state: 'PA', county: 'Philadelphia County', region: 'Northeast/Mountain', portal: 'https://property.phila.gov/', grade: 'A', buy: 82000, sell: 97000, fee: 15000, closePct: 3.0, costs: 2900, arv: 195000, rehab: 40000, days: 8, exit: 'Fix & Flip / Rental', distress: 'Tax Delinquent • Code Violation • Vacant' }
+        { zip: '85009', city: 'Phoenix', state: 'AZ', county: 'Maricopa County', region: 'Southwest', portal: 'https://mcassessor.maricopa.gov/', grade: 'A+', buy: 195000, sell: 218000, fee: 23000, closePct: 1.8, costs: 3900, arv: 375000, rehab: 44000, days: 6, exit: 'Fix & Flip', distress: 'Pre-Foreclosure • Code Violation • Vacant' }
       ];
 
       const CLIMATE_PROFILES = {
@@ -667,7 +650,7 @@
             portal: `https://www.google.com/search?q=${encodeURIComponent(`${pick.city} ${pick.state} ${pick.zip} county delinquent tax roll csv`)}`,
             grade: pick.dealProbScore >= 90 ? 'A+' : 'A', buy: pick.buy || 0, sell: pick.sell || 0, fee: pick.fee || 0,
             closePct: 2.0, costs: Math.round((pick.sell || 0) * 0.02), arv: pick.arv || pick.median_sale_price || 140000,
-            rehab: pick.rehab || 30000, days: pick.days || 10, exit: pick.exit || 'Fix & Flip / Rental', distress: pick.distress || 'Live Market Data'
+            rehab: pick.rehab || 30000, days: pick.days || 10, exit: pick.exit || 'Fix & Flip / Rental', distress: pick.distress || 'Tax Delinquent • Price Cuts • Softening YoY'
           });
           idx = 0;
         }
@@ -698,16 +681,18 @@
         const todayStr = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
         document.getElementById('autopick-today-date').textContent = usingLive ? `${pick.scan_date || todayStr} • Live Feed` : `${todayStr} • ${CLIMATE_PROFILES[climateKey].label}`;
 
-        const metricsHtml = usingLive ? `
+        const liveMarketHtml = usingLive ? `
           <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Median Price</p><p class="font-serif-display text-2xl text-white mt-0.5">${fmtUSD(pick.median_sale_price)}</p></div>
           <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Rent-to-Price Yield</p><p class="font-serif-display text-2xl text-emerald-400 mt-0.5">${pick.rent_to_price_pct != null ? pick.rent_to_price_pct + '%' : '--'}</p></div>
           <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Price Cuts</p><p class="font-serif-display text-2xl text-gold-300 mt-0.5">${pick.price_cut_pct != null ? pick.price_cut_pct + '%' : '--'}</p></div>
           <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">YoY Value Shift</p><p class="font-serif-display text-2xl text-white mt-0.5">${pick.zillow_yoy_pct != null ? pick.zillow_yoy_pct + '%' : '--'}</p></div>
-        ` : `
+        ` : '';
+
+        const dealMathHtml = `
           <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Avg. Buying Price</p><p class="font-serif-display text-2xl text-white mt-0.5">${fmtUSD(pick.buy)}</p></div>
           <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Avg. Selling Price</p><p class="font-serif-display text-2xl text-gold-300 mt-0.5">${fmtUSD(pick.sell)}</p></div>
           <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Est. Assignment Fee</p><p class="font-serif-display text-2xl text-emerald-400 mt-0.5">${fmtUSD(pick.fee)}</p></div>
-          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Avg. Days to Assign</p><p class="font-serif-display text-2xl text-white mt-0.5">${pick.days} Days</p></div>
+          <div class="dd-card p-3.5"><p class="text-[10px] uppercase tracking-wider text-zinc-400">Avg. Days to Assign</p><p class="font-serif-display text-2xl text-white mt-0.5">${pick.days || 10} Days</p></div>
         `;
 
         const qCounty = encodeURIComponent(`${pick.city || ''} ${pick.state || ''} ${pick.zip || ''}`.trim());
@@ -718,7 +703,7 @@
                 <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-bold">${pick.dealProbScore} / 100 — ${usingLive ? '#1 Live Pick of the Day' : '#' + (currentPickRank + 1) + ' AI Market'}</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-[11px] text-gold-300">${escHtml(pick.region || 'US')}</span>
               </div>
-              <h4 class="font-serif-display text-4xl sm:text-5xl text-white leading-none pt-1">${escHtml(pick.city)}, ${escHtml(pick.state)} <span class="text-gold-300">${escHtml(pick.zip)}</span></h4>
+              <h4 id="hero-zip-heading" class="font-serif-display text-4xl sm:text-5xl text-white leading-none pt-1 cursor-pointer hover:text-gold-300 transition" title="Tap for Full AI Breakdown">${escHtml(pick.city)}, ${escHtml(pick.state)} <span class="text-gold-300 underline decoration-gold-400/40 underline-offset-4">${escHtml(pick.zip)}</span></h4>
               <p class="text-xs text-zinc-400">${escHtml(pick.county || '')} • ${escHtml(pick.data_sources || 'Zillow Research')}</p>
             </div>
             <div class="dd-card p-3.5 bg-[#101216] min-w-[180px] text-center shrink-0">
@@ -730,7 +715,7 @@
             <p class="text-[10px] uppercase tracking-widest text-gold-300 font-semibold mb-1">Why the AI Chose This ZIP Today</p>
             <p class="text-sm text-zinc-200 leading-relaxed">${escHtml(usingLive ? pick.why_chosen : pick.whyChosen)}</p>
           </div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${metricsHtml}</div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${liveMarketHtml}${dealMathHtml}</div>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <button type="button" id="btn-hero-go-leads" class="dd-btn-gold">Go to Best-to-Call Leads →</button>
             <button type="button" id="btn-hero-breakdown" class="dd-btn-outline">Full AI Breakdown</button>
@@ -740,8 +725,14 @@
             <button type="button" id="btn-hero-next-best" class="dd-btn-outline">Next AI Market ↻</button>
           </div>
         `;
+
+        const openCurrentPickModal = () => {
+          const idx = ZIP_MARKETS.findIndex(m => m.zip === pick.zip);
+          if (idx >= 0) openZipModal(idx);
+        };
+        document.getElementById('hero-zip-heading').addEventListener('click', openCurrentPickModal);
+        document.getElementById('btn-hero-breakdown').addEventListener('click', openCurrentPickModal);
         document.getElementById('btn-hero-go-leads').addEventListener('click', () => { syncActivePickToLeadsTab(pick); switchTab('leads'); });
-        document.getElementById('btn-hero-breakdown').addEventListener('click', () => { const idx = ZIP_MARKETS.findIndex(m => m.zip === pick.zip); if (idx >= 0) openZipModal(idx); });
         document.getElementById('btn-hero-next-best').addEventListener('click', () => { currentPickRank = (currentPickRank + 1) % rankedZips.length; renderZipScanner(); });
 
         document.getElementById('ai-runnerups-panel').innerHTML = rankedZips.slice(1, 6).map((r, i) => `
@@ -786,7 +777,8 @@
             rent_to_price_pct: row.rent_to_price_pct ?? null, price_cut_pct: row.price_cut_pct ?? row.price_drop_pct ?? null,
             zillow_yoy_pct: row.zillow_yoy_pct ?? null, data_sources: row.data_sources || 'Zillow Research',
             scan_date: row.scan_date || new Date().toISOString().slice(0, 10), why_chosen: row.why_chosen || `Selected #1 on ${row.scan_date || 'today'}.`,
-            buy: Math.round(medianPrice * 0.56 / 500) * 500, sell: Math.round(medianPrice * 0.67 / 500) * 500, fee: Math.round(medianPrice * 0.11 / 500) * 500, arv: medianPrice
+            buy: Math.round(medianPrice * 0.56 / 500) * 500, sell: Math.round(medianPrice * 0.67 / 500) * 500, fee: Math.round(medianPrice * 0.11 / 500) * 500,
+            arv: medianPrice, rehab: Math.round(medianPrice * 0.20 / 1000) * 1000, days: 10
           };
           currentPickRank = 0; setSupabaseStatusPill(true); renderZipScanner();
           if (showFeedback) showToast(`Loaded Live Pick: ${liveSupabasePick.city}, ${liveSupabasePick.state} (${liveSupabasePick.zip})`);
