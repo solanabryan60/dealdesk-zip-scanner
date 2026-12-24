@@ -32,8 +32,17 @@ MAX_PRICE = 260_000
 
 def fetch_redfin():
     print("Downloading Redfin ZIP tracker...")
-    r = requests.get(REDFIN_URL, timeout=180)
+        headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/124.0.0.0 Safari/537.36"
+        ),
+        "Accept": "*/*",
+    }
+    r = requests.get(REDFIN_URL, headers=headers, timeout=180)
     r.raise_for_status()
+
     with gzip.GzipFile(fileobj=io.BytesIO(r.content)) as gz:
         df = pd.read_csv(gz, sep="\t", low_memory=False)
 
