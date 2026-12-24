@@ -1,0 +1,28 @@
+name: Daily DealDesk ZIP Scan
+
+on:
+  schedule:
+    # Runs every day at 11:00 AM UTC (3:00 AM PST)
+    - cron: '0 11 * * *'
+  workflow_dispatch: # Lets you click "Run workflow" manually anytime
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pandas requests
+
+      - name: Run daily Redfin ZIP scan
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scan_zips.py
