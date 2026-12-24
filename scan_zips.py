@@ -29,20 +29,20 @@ MIN_HOMES_SOLD = 15
 MIN_PRICE = 65_000
 MAX_PRICE = 260_000
 
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept": "*/*",
+}
+
 
 def fetch_redfin():
     print("Downloading Redfin ZIP tracker...")
-        headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/124.0.0.0 Safari/537.36"
-        ),
-        "Accept": "*/*",
-    }
-    r = requests.get(REDFIN_URL, headers=headers, timeout=180)
+    r = requests.get(REDFIN_URL, headers=BROWSER_HEADERS, timeout=180)
     r.raise_for_status()
-
     with gzip.GzipFile(fileobj=io.BytesIO(r.content)) as gz:
         df = pd.read_csv(gz, sep="\t", low_memory=False)
 
@@ -83,7 +83,7 @@ def fetch_redfin():
 def fetch_zillow_latest(url, value_col, yoy_col=None):
     print(f"Downloading Zillow CSV: {value_col}...")
     try:
-        r = requests.get(url, timeout=90)
+        r = requests.get(url, headers=BROWSER_HEADERS, timeout=90)
         r.raise_for_status()
         zdf = pd.read_csv(io.StringIO(r.text), low_memory=False)
         zdf["zip_code"] = zdf["RegionName"].astype(str).str.zfill(5)
