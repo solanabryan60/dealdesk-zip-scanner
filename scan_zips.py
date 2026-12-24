@@ -99,4 +99,58 @@ def save(payload):
 
 def main():
     rf = get_redfin()
-    zhvi = get_zillow(ZHVI_URL, "
+    zhvi = get_zillow(ZHVI_URL, "zillow_zhvi", "zillow_yoy_pct", meta=True)
+    zori = get_zillow(ZORI_URL, "zillow_zori")
+
+    if not rf.empty:
+        df = rf.merge(zhvi[["zip_code", "zillow_zhvi", "zillow_yoy_pct"]], on="zip_code", how="left").merge(zori, on="zip_code", how="left")
+        df["rent_to_price_pct"] = ((df["zillow_zori"] * 12.0) / df["median_sale_price"] * 100.0).round(2)
+        s_rf = 0.40 * norm(df["price_drop_pct"]) + 0.25 * norm(df["median_dom"], True) + 0.20 * norm(df["homes_sold"]) + 0.15 * norm(df["median_sale_price"], True)
+        s_zl = 0.60 * norm(df["rent_to_price_pct"]) + 0.40 * norm(df["zillow_yoy_pct"], True)
+        df["base_score"] = (0.55 * s_rf + 0.45 * s_zl) * 100.0
+        src = "Redfin + Zillow Research"
+    else:
+        df = zhvi.merge(zori, on="zip_code", how="inner")
+        df = df[(~df["state_code"].isin(EXCL)) & df["zillow_zhvi"].between(65000, 260000) & (df["zillow_zori"] > 0)].copy()
+        df["median_sale_price"], df["median_dom"], df["price_drop_pct"], df["inventory"], df["homes_sold"] = df["zillow_zhvi"], None, None, None, None
+        df["rent_to_price_pct"] = ((df["zillow_zori"] * 12.0) / df["zillow_zhvi"] * 100.0).round(2)
+        df["base_score"] = (0.55 * norm(df["rent_to_price_pct"]) + 0.30 * norm(df["zillow_yoy_pct"], True) + 0.15 * norm(df["zillow_zhvi"], True)) * 100.0
+        src = "Zillow Research"
+
+    df = df.sort_values("base_score", ascending=False).reset_index(drop=True)
+    df["distress_count"] = None
+    if BATCHDATA_KEY:
+        src += " + County Distress"
+        top = df.head(10).copy()
+        top["distress_count"] = top["zip_code"].apply(get_distress)
+        if top["distress_count"].notna().any():
+            top["deal_score"] = (0.65 * top["base_score"] + 0.35 * norm(top["distress_count"]) * 100.0).round()
+            w = top.sort_values("deal_score", ascending=False).iloc[0]
+        else:
+            w = df.iloc[0].copy(); w["deal_score"] = round(w["base_score"])
+    else:
+        w = df.iloc[0].copy(); w["deal_score"] = round(w["base_score"])
+
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    why = f"Ranked #1 out of {len(df):,} active US ZIP codes for {today} ({src})."
+    if sf(w.get("rent_to_price_pct")) is not None:
+        why += f" Rent-to-price yield: {sf(w['rent_to_price_pct'])}%."
+    if sf(w.get("zillow_yoy_pct")) is not None:
+        why += f" YoY value shift: {sf(w['zillow_yoy_pct'])}%."
+    if si(w.get("distress_count")) is not None:
+        why += f" County distress: {si(w['distress_count'])}."
+
+    save({
+        "scan_date": today, "zip_code": str(w["zip_code"]), "city": str(w.get("city", "Unknown")).strip(),
+        "state": str(w["state_code"]).strip(), "region": str(w.get("region", "")).strip(),
+        "deal_score": si(w["deal_score"]) or 0, "median_sale_price": si(w.get("median_sale_price")),
+        "median_dom": si(w.get("median_dom")), "price_drop_pct": sf(w.get("price_drop_pct")),
+        "inventory": si(w.get("inventory")), "zillow_zhvi": si(w.get("zillow_zhvi")),
+        "zillow_zori": si(w.get("zillow_zori")), "rent_to_price_pct": sf(w.get("rent_to_price_pct")),
+        "zillow_yoy_pct": sf(w.get("zillow_yoy_pct")), "distress_count": si(w.get("distress_count")),
+        "data_sources": src, "why_chosen": why,
+    })
+    print("SUCCESS:", w["zip_code"], w.get("city"), w["state_code"])
+
+if __name__ == "__main__":
+    main()
