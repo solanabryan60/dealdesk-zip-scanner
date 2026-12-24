@@ -202,7 +202,7 @@
             <div class="space-y-1 max-w-3xl">
               <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-300 font-semibold">Section A • Best-to-Call Engine</span>
               <h3 class="font-serif-display text-2xl sm:text-3xl text-white">County Tax / Code Records &amp; Best-to-Call Scorer</h3>
-              <p class="text-xs text-zinc-400 leading-relaxed">Drop in any free county delinquent tax or code-violation CSV list to automatically score every owner (0–100) right inside your browser.</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">Drop in any free county delinquent tax or code-violation CSV list to automatically score every owner (0–100). <strong class="text-gold-300">Tap any address</strong> to see your exact Max Seller Offer, Opening Offer, Max Cash Buyer Price, and Rehab math.</p>
             </div>
 
             <div class="dd-subcard p-4 flex flex-wrap items-end gap-3 justify-between">
@@ -230,7 +230,7 @@
             <div>
               <span class="text-[10px] uppercase tracking-widest text-gold-300 font-semibold">Section B</span>
               <h3 class="font-serif-display text-2xl text-white">My Deal Pipeline</h3>
-              <p class="beginner-only text-xs text-zinc-400">Your saved leads. Click <strong class="text-gold-300">+1 Touch</strong> every time you call, text, or leave a voicemail.</p>
+              <p class="beginner-only text-xs text-zinc-400">Your saved leads. <strong class="text-gold-300">Tap any address</strong> for your full offer breakdown, or click <strong class="text-gold-300">+1 Touch</strong> every time you call.</p>
             </div>
 
             <form id="pipeline-add-form" class="dd-subcard p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
@@ -402,18 +402,38 @@
 
         <!-- TAB 5: BUYERS & PLAYBOOK -->
         <section id="panel-buyers" class="dd-tab-panel hidden space-y-6">
+          <!-- Auto-Synced Active ZIP Cash Buyer Finder -->
+          <div class="dd-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-300 font-semibold mb-1.5">Auto-Synced to Active Daily ZIP</span>
+                <h3 id="buyers-active-zip-heading" class="font-serif-display text-2xl sm:text-3xl text-white">Cash Buyer Finder — Active ZIP</h3>
+                <p class="text-xs text-zinc-400 mt-1">1-tap free launchers to pull <strong class="text-gold-300">real active LLC cash buyers, recent flip agents, and local investor groups</strong> for today's exact ZIP.</p>
+              </div>
+              <button type="button" id="btn-copy-buyer-script-top" class="dd-btn-gold">Copy Cash Buyer Script</button>
+            </div>
+            <div id="buyers-zip-launchers" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Cash Buyers CRM + CSV Importer -->
           <div class="dd-card p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="font-serif-display text-2xl sm:text-3xl text-white">Cash Buyers CRM</h3>
-                <p class="beginner-only text-xs text-zinc-400 mt-1">Track active flippers &amp; landlords so you know exact buy-box ZIPs and prices before making offers.</p>
+                <p class="beginner-only text-xs text-zinc-400 mt-1">Import a CSV of cash buyers or LLCs from county deed sales, or add buyers manually below.</p>
               </div>
-              <input id="buyer-search" type="search" class="dd-input sm:w-64" placeholder="Search ZIP, strategy, or name..." />
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="dd-btn-outline cursor-pointer">
+                  <span>↑ Import Buyers CSV</span>
+                  <input id="buyer-csv-input" type="file" accept=".csv,text/csv" class="hidden" />
+                </label>
+                <input id="buyer-search" type="search" class="dd-input sm:w-56" placeholder="Search ZIP, strategy, or name..." />
+              </div>
             </div>
             <form id="buyer-add-form" class="dd-subcard p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
-              <div><label for="b-name" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Buyer Name *</label><input id="b-name" type="text" required class="dd-input" placeholder="Midwest Capital LLC" /></div>
-              <div><label for="b-contact" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Contact</label><input id="b-contact" type="text" class="dd-input" placeholder="deals@midwestcap.com" /></div>
-              <div><label for="b-zips" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Buy-Box ZIPs</label><input id="b-zips" type="text" class="dd-input" placeholder="43605, 44105" /></div>
+              <div><label for="b-name" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Buyer / LLC Name *</label><input id="b-name" type="text" required class="dd-input" placeholder="Midwest Capital LLC" /></div>
+              <div><label for="b-contact" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Phone / Email</label><input id="b-contact" type="text" class="dd-input" placeholder="deals@midwestcap.com" /></div>
+              <div><label for="b-zips" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Buy-Box ZIPs</label><input id="b-zips" type="text" class="dd-input" placeholder="21223, 21213" /></div>
               <div><label for="b-strategy" class="block text-[10px] uppercase tracking-wider text-zinc-400 mb-1">Exit / Max Price</label><input id="b-strategy" type="text" class="dd-input" placeholder="Fix &amp; Flip • $115k" /></div>
               <div><button type="submit" class="dd-btn-gold w-full">+ Add Buyer</button></div>
             </form>
@@ -424,7 +444,7 @@
             <h3 class="font-serif-display text-2xl sm:text-3xl text-white">First-Close Playbook (Steps 1–5)</h3>
             <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
               <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 1</span><h4 class="font-semibold text-sm text-white mt-1">Pull Free County Lists</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Open the County Tax/Records link for today's winning ZIP and download free tax-delinquent or code-violation CSV lists.</p></div>
-              <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 2</span><h4 class="font-semibold text-sm text-white mt-1">Upload CSV to DealDesk</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Drop your CSV into <strong>Leads &amp; Outreach</strong> to score each house (0–100).</p></div>
+              <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 2</span><h4 class="font-semibold text-sm text-white mt-1">Upload CSV to DealDesk</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Drop your CSV into <strong>Leads &amp; Outreach</strong> to score each house (0–100) and tap any address for your offer cheat sheet.</p></div>
               <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 3</span><h4 class="font-semibold text-sm text-white mt-1">Check Comps &amp; Roof</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Use <strong>Zillow</strong>, <strong>Street View</strong>, and <strong>Google Earth</strong> to verify comps and condition.</p></div>
               <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 4</span><h4 class="font-semibold text-sm text-white mt-1">Skip Trace &amp; Call</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Click <strong>Find Owner</strong> (FastPeopleSearch) and read the 4-Pillar script to top-scoring sellers first.</p></div>
               <div class="dd-subcard p-4"><span class="text-[10px] font-bold uppercase tracking-widest text-gold-300">Step 5</span><h4 class="font-semibold text-sm text-white mt-1">Lock, eSign &amp; Assign</h4><p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Send your Purchase &amp; Sale Agreement through <strong>BoldSign</strong> and collect your assignment fee at closing.</p></div>
@@ -461,6 +481,39 @@
         <button type="button" id="zm-send-calc-btn" class="dd-btn-outline">Send to Deal Calculator</button>
         <a id="zm-county-link" href="#" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">County Tax/Records ↗</a>
         <a id="zm-earth-link" href="#" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Google Earth ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PROPERTY OFFER BREAKDOWN (CALL CHEAT SHEET) -->
+  <div id="prop-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
+    <div class="dd-card w-full max-w-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-gold-300 font-semibold">Property Offer Breakdown • Call Cheat Sheet</span>
+          <h3 id="pm-address" class="font-serif-display text-2xl sm:text-3xl text-white mt-1">104 Main St</h3>
+          <p id="pm-sub" class="text-xs text-zinc-400 mt-1">Owner • Signals</p>
+        </div>
+        <button type="button" id="pm-close-btn" class="text-zinc-400 hover:text-white text-xl px-2 py-1">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="dd-subcard p-3.5 border-gold-400/40"><p class="text-[10px] uppercase text-zinc-400">Max Offer to Seller (MAO)</p><p id="pm-mao" class="font-serif-display text-3xl text-gold-300 mt-1">$0</p><p class="text-[10px] text-zinc-500 mt-1">Do not go above this # on the phone.</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Opening Offer (Anchor Low)</p><p id="pm-open" class="font-serif-display text-3xl text-white mt-1">$0</p><p class="text-[10px] text-zinc-500 mt-1">~15% below MAO for negotiation room.</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Max Sell Price (Cash Buyer)</p><p id="pm-sell" class="font-serif-display text-3xl text-emerald-400 mt-1">$0</p><p class="text-[10px] text-zinc-500 mt-1">70% Rule: (ARV × 0.70) − Rehab.</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Est. Assignment Fee</p><p id="pm-fee" class="font-serif-display text-2xl text-emerald-400 mt-1">$0</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Est. ARV (Fixed-Up)</p><p id="pm-arv" class="font-serif-display text-2xl text-white mt-1">$0</p></div>
+        <div class="dd-subcard p-3.5"><p class="text-[10px] uppercase text-zinc-400">Est. Rehab Budget</p><p id="pm-rehab" class="font-serif-display text-2xl text-white mt-1">$0</p></div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-gold-400/10 border border-gold-400/25 text-xs text-zinc-200 leading-relaxed" id="pm-math-note"></div>
+
+      <div class="flex flex-wrap gap-2 pt-2 border-t border-white/10">
+        <button type="button" id="pm-send-calc" class="dd-btn-gold">Send to Deal Calculator</button>
+        <button type="button" id="pm-send-contract" class="dd-btn-outline">Generate Contracts</button>
+        <a id="pm-find-owner" href="#" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Find Owner ↗</a>
+        <a id="pm-zillow" href="#" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Zillow Comps ↗</a>
+        <a id="pm-street" href="#" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Street View ↗</a>
       </div>
     </div>
   </div>
@@ -544,7 +597,10 @@
 
       let leads = loadLS(LS_KEYS.leads, []);
       let logs = loadLS(LS_KEYS.logs, []);
-      let buyers = loadLS(LS_KEYS.buyers, [{ id: 'b-1', name: 'Sample Midwest Flippers LLC', contact: 'deals@example.com', zips: '43605, 44105', strategy: 'Fix & Flip • Max $115k' }]);
+      let buyers = loadLS(LS_KEYS.buyers, [
+        { id: 'b-1', name: 'Sample Local Fix & Flip LLC', contact: 'deals@example.com', zips: '21223, 43605', strategy: 'Fix & Flip • Max $115k' },
+        { id: 'b-2', name: 'Sample Buy & Hold Rental Group', contact: 'acquisitions@example.com', zips: '21223, 44105', strategy: 'BRRRR / Rental • 1%+ Rule' }
+      ]);
       let profile = loadLS(LS_KEYS.profile, { biz: '', email: '', title: '', titleEmail: '' });
       let beginnerMode = loadLS(LS_KEYS.beginner, true);
       let jvMode = loadLS(LS_KEYS.jv, false);
@@ -589,6 +645,7 @@
         document.getElementById('dd-page-title').textContent = TAB_TITLES[tab] || 'DealDesk';
         document.getElementById('dd-sidebar').classList.add('-translate-x-full');
         document.getElementById('dd-sidebar-backdrop').classList.add('hidden');
+        if (tab === 'buyers') renderBuyers();
       }
       document.querySelectorAll('.dd-nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
       document.getElementById('dd-open-sidebar').addEventListener('click', () => {
@@ -636,9 +693,9 @@
       function generateSampleRecords(m) {
         const c = m.city || 'Local', s = m.state || 'TX', z = m.zip || '78402';
         return [
-          { owner: 'Sample Estate / Heir', address: `104 Main St, ${c}, ${s} ${z}`, tags: 'Tax Delinquent, Probate', score: 95, balance: '$6,420' },
-          { owner: 'Absentee Owner (OOS)', address: `218 Oak Ave, ${c}, ${s} ${z}`, tags: 'Absentee, Vacant', score: 88, balance: '$3,180' },
-          { owner: 'Local Landlord', address: `355 Pine Rd, ${c}, ${s} ${z}`, tags: 'Code Violation, Long Own', score: 82, balance: '$2,450' }
+          { owner: 'Sample Estate / Heir', address: `104 Main St, ${c}, ${s} ${z}`, tags: 'Tax Delinquent, Probate', score: 95, balance: '$6,420', arv: m.arv || 140000 },
+          { owner: 'Absentee Owner (OOS)', address: `218 Oak Ave, ${c}, ${s} ${z}`, tags: 'Absentee, Vacant', score: 88, balance: '$3,180', arv: m.arv || 140000 },
+          { owner: 'Local Landlord', address: `355 Pine Rd, ${c}, ${s} ${z}`, tags: 'Code Violation, Long Own', score: 82, balance: '$2,450', arv: m.arv || 140000 }
         ];
       }
 
@@ -662,6 +719,7 @@
         }
         currentCountyRecords = generateSampleRecords(ZIP_MARKETS[idx]);
         renderCountyRecords();
+        renderBuyers();
       }
 
       function setSupabaseStatusPill(isLive) {
@@ -718,6 +776,7 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${liveMarketHtml}${dealMathHtml}</div>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <button type="button" id="btn-hero-go-leads" class="dd-btn-gold">Go to Best-to-Call Leads →</button>
+            <button type="button" id="btn-hero-go-buyers" class="dd-btn-outline">Find Cash Buyers →</button>
             <button type="button" id="btn-hero-breakdown" class="dd-btn-outline">Full AI Breakdown</button>
             <a href="https://www.google.com/search?q=${qCounty}+county+delinquent+tax+list+download+csv" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Delinquent Tax CSV ↗</a>
             <a href="https://www.google.com/search?q=${qCounty}+county+foreclosure+notices+public+records" target="_blank" rel="noopener noreferrer" class="dd-btn-outline">Foreclosure / NOD ↗</a>
@@ -733,6 +792,7 @@
         document.getElementById('hero-zip-heading').addEventListener('click', openCurrentPickModal);
         document.getElementById('btn-hero-breakdown').addEventListener('click', openCurrentPickModal);
         document.getElementById('btn-hero-go-leads').addEventListener('click', () => { syncActivePickToLeadsTab(pick); switchTab('leads'); });
+        document.getElementById('btn-hero-go-buyers').addEventListener('click', () => { syncActivePickToLeadsTab(pick); switchTab('buyers'); });
         document.getElementById('btn-hero-next-best').addEventListener('click', () => { currentPickRank = (currentPickRank + 1) % rankedZips.length; renderZipScanner(); });
 
         document.getElementById('ai-runnerups-panel').innerHTML = rankedZips.slice(1, 6).map((r, i) => `
@@ -824,6 +884,59 @@
       function closeZipModal() { document.getElementById('zip-modal').classList.add('hidden'); document.getElementById('zip-modal').classList.remove('flex'); }
       document.getElementById('zm-close-btn').addEventListener('click', closeZipModal);
 
+      // PROPERTY OFFER BREAKDOWN MODAL (CALL CHEAT SHEET)
+      function openPropertyModal(prop) {
+        const m = ZIP_MARKETS[activeZipIndex] || ZIP_MARKETS[0];
+        const arv = Number(prop.arv) > 0 ? Number(prop.arv) : (Number(m.arv) || 140000);
+        const score = Number(prop.score) || 75;
+        const rehabPct = score >= 90 ? 0.28 : score >= 80 ? 0.23 : 0.18;
+        const rehab = Math.round((arv * rehabPct) / 1000) * 1000;
+        const maxSell = Math.max(0, Math.round((arv * 0.70 - rehab) / 500) * 500);
+        const fee = Math.max(8000, Math.min(25000, Math.round((arv * 0.10) / 500) * 500));
+        const mao = Math.max(0, maxSell - fee);
+        const openOffer = Math.max(0, Math.round((mao * 0.85) / 500) * 500);
+
+        document.getElementById('pm-address').textContent = prop.address || 'Property';
+        document.getElementById('pm-sub').textContent = `Owner: ${prop.owner || 'Unknown'} • Signals: ${prop.tags || 'Distressed'}${prop.balance ? ' • Bal: ' + prop.balance : ''}`;
+        document.getElementById('pm-mao').textContent = fmtUSD(mao);
+        document.getElementById('pm-open').textContent = fmtUSD(openOffer);
+        document.getElementById('pm-sell').textContent = fmtUSD(maxSell);
+        document.getElementById('pm-fee').textContent = fmtUSD(fee);
+        document.getElementById('pm-arv').textContent = fmtUSD(arv);
+        document.getElementById('pm-rehab').textContent = fmtUSD(rehab);
+        document.getElementById('pm-math-note').textContent = `Quick Call Math: ARV (${fmtUSD(arv)}) × 70% − Rehab (${fmtUSD(rehab)}) = ${fmtUSD(maxSell)} max cash buyer price. Subtract your ${fmtUSD(fee)} assignment fee = ${fmtUSD(mao)} max offer to the seller. Start around ${fmtUSD(openOffer)} so you have room to negotiate.`;
+        document.getElementById('pm-find-owner').href = buildFastPeopleSearchUrl(prop.address || '');
+        document.getElementById('pm-zillow').href = buildZillowUrl(prop.address || '');
+        document.getElementById('pm-street').href = buildMapsUrl(prop.address || '');
+
+        document.getElementById('pm-send-calc').onclick = () => {
+          document.getElementById('prop-modal').classList.add('hidden');
+          document.getElementById('prop-modal').classList.remove('flex');
+          document.getElementById('calc-arv').value = arv;
+          document.getElementById('calc-rehab').value = rehab;
+          document.getElementById('calc-fee').value = fee;
+          updateCalculator();
+          switchTab('calc');
+        };
+        document.getElementById('pm-send-contract').onclick = () => {
+          document.getElementById('prop-modal').classList.add('hidden');
+          document.getElementById('prop-modal').classList.remove('flex');
+          document.getElementById('ct-address').value = prop.address || '';
+          document.getElementById('ct-seller').value = prop.owner || '';
+          document.getElementById('ct-price').value = mao;
+          document.getElementById('ct-fee').value = fee;
+          renderContract();
+          switchTab('contracts');
+        };
+
+        document.getElementById('prop-modal').classList.remove('hidden');
+        document.getElementById('prop-modal').classList.add('flex');
+      }
+      document.getElementById('pm-close-btn').addEventListener('click', () => {
+        document.getElementById('prop-modal').classList.add('hidden');
+        document.getElementById('prop-modal').classList.remove('flex');
+      });
+
       function renderCountyRecords() {
         const m = ZIP_MARKETS[activeZipIndex] || ZIP_MARKETS[0];
         document.getElementById('records-zip-benchmarks').innerHTML = `
@@ -835,7 +948,7 @@
         document.getElementById('county-records-list').innerHTML = records.slice(0, 40).map((r, i) => `
           <div class="dd-subcard p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">Score ${r.score}</span><strong class="text-sm text-white truncate">${escHtml(r.address)}</strong></div>
+              <div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">Score ${r.score}</span><strong class="text-sm text-gold-300 underline decoration-gold-400/40 underline-offset-2 truncate cursor-pointer hover:text-white rec-open-btn" data-idx="${i}">${escHtml(r.address)}</strong></div>
               <p class="text-xs text-zinc-400 mt-1">Owner: <span class="text-zinc-200">${escHtml(r.owner)}</span> • Signals: <span class="text-gold-300">${escHtml(r.tags)}</span>${r.balance ? ` • Bal: ${escHtml(r.balance)}` : ''}</p>
             </div>
             <div class="flex flex-wrap gap-1.5 shrink-0">
@@ -845,14 +958,20 @@
               <button type="button" class="dd-btn-gold !py-1 !px-3 text-[11px] rec-send-btn" data-idx="${i}">+ Send to Pipeline</button>
             </div>
           </div>`).join('');
+        document.querySelectorAll('.rec-open-btn').forEach(el => el.addEventListener('click', () => openPropertyModal(records[Number(el.dataset.idx)])));
         document.querySelectorAll('.rec-send-btn').forEach(btn => btn.addEventListener('click', () => {
           const rec = records[Number(btn.dataset.idx)]; if (!rec) return;
-          leads.unshift({ id: 'l-' + Date.now(), address: rec.address, owner: rec.owner, tags: rec.tags, arv: m.arv || 0, touches: 0 });
+          leads.unshift({ id: 'l-' + Date.now(), address: rec.address, owner: rec.owner, tags: rec.tags, arv: rec.arv || m.arv || 0, score: rec.score || 75, balance: rec.balance || '', touches: 0 });
           saveLS(LS_KEYS.leads, leads); renderPipeline(); refreshAddressDatalist(); renderKPIs(); showToast(`Sent ${rec.address} to Pipeline!`);
         }));
       }
 
-      document.getElementById('records-zip-select').addEventListener('change', e => { activeZipIndex = Number(e.target.value) || 0; currentCountyRecords = generateSampleRecords(ZIP_MARKETS[activeZipIndex]); renderCountyRecords(); });
+      document.getElementById('records-zip-select').addEventListener('change', e => {
+        activeZipIndex = Number(e.target.value) || 0;
+        currentCountyRecords = generateSampleRecords(ZIP_MARKETS[activeZipIndex]);
+        renderCountyRecords();
+        renderBuyers();
+      });
       document.getElementById('btn-reset-samples').addEventListener('click', () => { currentCountyRecords = generateSampleRecords(ZIP_MARKETS[activeZipIndex]); document.getElementById('csv-status-badge').textContent = 'Showing ranked sample records'; renderCountyRecords(); showToast('Sample ZIP records loaded'); });
       document.getElementById('csv-upload-input').addEventListener('change', e => {
         const file = e.target.files[0]; if (!file) return;
@@ -860,6 +979,12 @@
         reader.onload = () => {
           const lines = String(reader.result || '').split(/\r?\n/).filter(l => l.trim());
           if (lines.length < 2) { showToast('CSV looks empty.'); return; }
+          const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim().toLowerCase());
+          const findCol = rx => headers.findIndex(h => rx.test(h));
+          const ownerIdx = findCol(/owner|name/);
+          const addrIdx = findCol(/prop.*addr|situs|address/);
+          const balIdx = findCol(/del.*bal|levy|bal|owe|tax.*due|amount/);
+          const arvIdx = findCol(/arv|total.*val|imp.*val|market.*val|assessed/);
           const parsed = lines.slice(1).map(line => {
             const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
             const raw = line.toLowerCase(); let score = 15; const tags = [];
@@ -868,7 +993,17 @@
             if (/estate|probate|heir|deceased/.test(raw)) { score += 20; tags.push('Estate/Probate'); }
             if (/vacant|abandon|code/.test(raw)) { score += 15; tags.push('Vacant/Code'); }
             if (/bnk|bankr/.test(raw)) { score += 10; tags.push('Bankruptcy'); }
-            return { owner: cols[1] || cols[0] || 'Unknown', address: cols[2] || cols[0] || 'Unknown', tags: tags.join(', ') || 'Distressed', score: Math.min(100, score), balance: '' };
+            const cleanNum = s => Number(String(s || '').replace(/[^0-9.]/g, '')) || 0;
+            const bal = balIdx >= 0 ? cols[balIdx] : '';
+            const arv = arvIdx >= 0 ? cleanNum(cols[arvIdx]) : 0;
+            return {
+              owner: (ownerIdx >= 0 ? cols[ownerIdx] : cols[1] || cols[0]) || 'Unknown',
+              address: (addrIdx >= 0 ? cols[addrIdx] : cols[2] || cols[0]) || 'Unknown',
+              tags: tags.join(', ') || 'Distressed',
+              score: Math.min(100, score),
+              balance: bal ? (String(bal).startsWith('$') ? bal : '$' + bal) : '',
+              arv: arv > 20000 ? arv : 0
+            };
           }).sort((a, b) => b.score - a.score);
           currentCountyRecords = parsed;
           document.getElementById('csv-status-badge').textContent = `Loaded ${parsed.length} rows from ${file.name}`;
@@ -882,7 +1017,7 @@
         if (!leads.length) { box.innerHTML = `<div class="dd-subcard p-5 text-center text-xs text-zinc-500">No leads saved yet. Add one above or click "+ Send to Pipeline" on any county record.</div>`; return; }
         box.innerHTML = leads.map((l, idx) => `
           <div class="dd-subcard p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><strong class="text-sm text-white">${escHtml(l.address)}</strong><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-zinc-300">${Number(l.touches) || 0} Touches</span></div>
+            <div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><strong class="text-sm text-gold-300 underline decoration-gold-400/40 underline-offset-2 cursor-pointer hover:text-white pl-open-btn" data-idx="${idx}">${escHtml(l.address)}</strong><span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-zinc-300">${Number(l.touches) || 0} Touches</span></div>
             <p class="text-xs text-zinc-400 mt-1">Owner: <span class="text-zinc-200">${escHtml(l.owner || 'Unknown')}</span> • Tags: <span class="text-gold-300">${escHtml(l.tags || '—')}</span>${l.arv ? ' • Est. ARV: ' + fmtUSD(l.arv) : ''}</p></div>
             <div class="flex flex-wrap gap-1.5 shrink-0">
               <button type="button" class="dd-btn-outline !py-1 !px-2.5 text-[11px] pl-touch-btn" data-idx="${idx}">+1 Touch</button>
@@ -891,6 +1026,7 @@
               <button type="button" class="px-2.5 py-1 rounded-full text-[11px] border border-red-500/30 text-red-400 pl-del-btn" data-idx="${idx}">✕</button>
             </div>
           </div>`).join('');
+        box.querySelectorAll('.pl-open-btn').forEach(el => el.addEventListener('click', () => openPropertyModal(leads[Number(el.dataset.idx)])));
         box.querySelectorAll('.pl-touch-btn').forEach(btn => btn.addEventListener('click', () => { leads[Number(btn.dataset.idx)].touches = (Number(leads[Number(btn.dataset.idx)].touches) || 0) + 1; saveLS(LS_KEYS.leads, leads); renderPipeline(); }));
         box.querySelectorAll('.pl-contract-btn').forEach(btn => btn.addEventListener('click', () => { const l = leads[Number(btn.dataset.idx)]; document.getElementById('ct-address').value = l.address; document.getElementById('ct-seller').value = l.owner || ''; renderContract(); switchTab('contracts'); }));
         box.querySelectorAll('.pl-del-btn').forEach(btn => btn.addEventListener('click', () => { leads.splice(Number(btn.dataset.idx), 1); saveLS(LS_KEYS.leads, leads); renderPipeline(); refreshAddressDatalist(); renderKPIs(); }));
@@ -1015,11 +1151,58 @@
         saveLS(LS_KEYS.profile, profile); renderContract(); closeProfilesModal(); showToast('Saved Profiles updated');
       });
 
+      // CASH BUYERS FINDER (AUTO-SYNCED TO ACTIVE ZIP) + CRM + CSV IMPORTER
       function renderBuyers() {
+        const m = ZIP_MARKETS[activeZipIndex] || ZIP_MARKETS[0];
+        const zip = m.zip || '21223';
+        const city = m.city || 'Baltimore';
+        const state = m.state || 'MD';
+        const qZip = encodeURIComponent(`${city} ${state} ${zip}`);
+        const qCityState = encodeURIComponent(`${city} ${state}`);
+
+        const headingEl = document.getElementById('buyers-active-zip-heading');
+        if (headingEl) headingEl.textContent = `Cash Buyer Finder — ${city}, ${state} (${zip})`;
+
+        const launchersEl = document.getElementById('buyers-zip-launchers');
+        if (launchersEl) {
+          launchersEl.innerHTML = `
+            <a href="https://www.google.com/search?q=${qZip}+county+deed+records+recent+sales+LLC" target="_blank" rel="noopener noreferrer" class="dd-subcard p-3.5 hover:border-gold-400/50 transition block">
+              <span class="text-[10px] uppercase tracking-wider text-gold-300 font-semibold">1. County Cash Deed Buyers ↗</span>
+              <strong class="block text-sm text-white mt-1">Recent LLC Buyers in ${escHtml(zip)}</strong>
+              <p class="text-[11px] text-zinc-400 mt-1">Find LLCs that recently bought houses in ${escHtml(zip)} without a mortgage.</p>
+            </a>
+            <a href="https://www.zillow.com/homes/recently_sold/${encodeURIComponent(zip)}_rb/" target="_blank" rel="noopener noreferrer" class="dd-subcard p-3.5 hover:border-gold-400/50 transition block">
+              <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">2. Zillow Recently Sold Flips ↗</span>
+              <strong class="block text-sm text-white mt-1">Active Flippers &amp; Listing Agents</strong>
+              <p class="text-[11px] text-zinc-400 mt-1">Look for remodeled homes sold in ${escHtml(zip)}—call the listing agent to reach their investor client.</p>
+            </a>
+            <a href="https://www.facebook.com/search/groups/?q=${qCityState}%20real%20estate%20investors" target="_blank" rel="noopener noreferrer" class="dd-subcard p-3.5 hover:border-gold-400/50 transition block">
+              <span class="text-[10px] uppercase tracking-wider text-gold-300 font-semibold">3. Local Investor Groups ↗</span>
+              <strong class="block text-sm text-white mt-1">${escHtml(city)} Cash Buyers on Facebook</strong>
+              <p class="text-[11px] text-zinc-400 mt-1">Post "Off-market deal in ${escHtml(zip)} — drop emails" to collect 20+ buyers fast.</p>
+            </a>
+            <a href="https://www.biggerpockets.com/real-estate-companies/investors/${encodeURIComponent(state.toLowerCase())}" target="_blank" rel="noopener noreferrer" class="dd-subcard p-3.5 hover:border-gold-400/50 transition block">
+              <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">4. BiggerPockets Directory ↗</span>
+              <strong class="block text-sm text-white mt-1">${escHtml(state)} Cash Buyers &amp; Turnkey</strong>
+              <p class="text-[11px] text-zinc-400 mt-1">Verified local rehabbers and buy-and-hold landlords actively buying in ${escHtml(state)}.</p>
+            </a>
+            <a href="https://opencorporates.com/companies/us_${encodeURIComponent(state.toLowerCase())}?q=holdings+OR+properties+OR+capital" target="_blank" rel="noopener noreferrer" class="dd-subcard p-3.5 hover:border-gold-400/50 transition block">
+              <span class="text-[10px] uppercase tracking-wider text-gold-300 font-semibold">5. ${escHtml(state)} LLC Owner Lookup ↗</span>
+              <strong class="block text-sm text-white mt-1">Unmask Buyer LLC Registered Agents</strong>
+              <p class="text-[11px] text-zinc-400 mt-1">Look up any buyer LLC name to get the managing member's real name to skip trace.</p>
+            </a>
+            <a href="https://www.fastpeoplesearch.com/" target="_blank" rel="noopener noreferrer" class="dd-subcard p-3.5 hover:border-gold-400/50 transition block">
+              <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">6. Free Buyer Skip Trace ↗</span>
+              <strong class="block text-sm text-white mt-1">Get Buyer Direct Cell &amp; Email</strong>
+              <p class="text-[11px] text-zinc-400 mt-1">Search the LLC managing member's name + ${escHtml(city)}, ${escHtml(state)} for direct numbers.</p>
+            </a>
+          `;
+        }
+
         const q = (document.getElementById('buyer-search').value || '').trim().toLowerCase();
         const filtered = buyers.filter(b => !q || [b.name, b.contact, b.zips, b.strategy].join(' ').toLowerCase().includes(q));
         const box = document.getElementById('buyers-list');
-        if (!filtered.length) { box.innerHTML = `<div class="dd-subcard p-4 text-xs text-zinc-500 col-span-full text-center">No matching cash buyers found.</div>`; return; }
+        if (!filtered.length) { box.innerHTML = `<div class="dd-subcard p-4 text-xs text-zinc-500 col-span-full text-center">No matching cash buyers saved yet. Use the 6 launchers above or import a buyer CSV.</div>`; return; }
         box.innerHTML = filtered.map(b => `
           <div class="dd-subcard p-4 flex items-start justify-between gap-3">
             <div><strong class="text-sm text-white block">${escHtml(b.name)}</strong><p class="text-xs text-gold-300 mt-0.5">${escHtml(b.strategy)}</p><p class="text-[11px] text-zinc-400 mt-1">ZIPs: ${escHtml(b.zips)} • ${escHtml(b.contact)}</p></div>
@@ -1027,6 +1210,41 @@
           </div>`).join('');
         box.querySelectorAll('.b-del-btn').forEach(btn => btn.addEventListener('click', () => { buyers = buyers.filter(b => b.id !== btn.dataset.id); saveLS(LS_KEYS.buyers, buyers); renderBuyers(); renderKPIs(); }));
       }
+      document.getElementById('btn-copy-buyer-script-top').addEventListener('click', () => safeCopy(SCRIPTS.buyer.text, 'Cash Buyer script copied!'));
+      document.getElementById('buyer-csv-input').addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        const m = ZIP_MARKETS[activeZipIndex] || ZIP_MARKETS[0];
+        const reader = new FileReader();
+        reader.onload = () => {
+          const lines = String(reader.result || '').split(/\r?\n/).filter(l => l.trim());
+          if (lines.length < 2) { showToast('CSV looks empty.'); return; }
+          const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim().toLowerCase());
+          const findCol = rx => headers.findIndex(h => rx.test(h));
+          const nameIdx = findCol(/name|buyer|llc|company|entity/);
+          const contactIdx = findCol(/phone|email|contact|cell/);
+          const zipIdx = findCol(/zip|area|market/);
+          const stratIdx = findCol(/strat|exit|type|max|note/);
+          let added = 0;
+          lines.slice(1).forEach((line, i) => {
+            const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+            const name = (nameIdx >= 0 ? cols[nameIdx] : cols[0]) || '';
+            if (!name) return;
+            buyers.unshift({
+              id: 'b-' + Date.now() + '-' + i,
+              name,
+              contact: (contactIdx >= 0 ? cols[contactIdx] : cols[1]) || 'Skip trace via OpenCorporates',
+              zips: (zipIdx >= 0 ? cols[zipIdx] : cols[2]) || m.zip,
+              strategy: (stratIdx >= 0 ? cols[stratIdx] : cols[3]) || `Active Buyer • ${m.city}, ${m.state}`
+            });
+            added++;
+          });
+          saveLS(LS_KEYS.buyers, buyers);
+          renderBuyers();
+          renderKPIs();
+          showToast(`Imported ${added} buyers into CRM!`);
+        };
+        reader.readAsText(file);
+      });
       document.getElementById('buyer-search').addEventListener('input', renderBuyers);
       document.getElementById('buyer-add-form').addEventListener('submit', e => {
         e.preventDefault();
